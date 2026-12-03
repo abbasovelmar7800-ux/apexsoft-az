@@ -8,7 +8,6 @@
   function el(tag,cls,text){var e=D.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
   function use(id,cls){return '<svg'+(cls?' class="'+cls+'"':'')+' aria-hidden="true"><use href="#'+id+'"/></svg>'}
   function cap(s){s=String(s||'');return s.charAt(0).toLocaleUpperCase('az')+s.slice(1)}
-  function n3(i){return ('00'+(i+1)).slice(-3)}
   /* Google şrifti ilk çəkilişi gözlətməsin (index.html-də media="print") */
   var fc0=$('fontCss');if(fc0)fc0.media='all';
 
@@ -133,10 +132,11 @@
     a.innerHTML=use('i-wa')+'WhatsApp-da soruşun';return a;
   }
   function ctas(p,box,dark){
-    if(p.kind==='case'){box.appendChild(offerBtn(p,'btn btn-blue','Bənzərini sifariş et'));return box}
-    if(p.demo&&p.demo.url)box.appendChild(liveBtn(p,'btn btn-blue'));
-    else box.appendChild(waBtn(p,'btn btn-blue'));
-    box.appendChild(offerBtn(p,'btn btn-ghost'));
+    /* bir əsas düymə (mis kontur) + mətn-link */
+    if(p.kind==='case'){box.appendChild(offerBtn(p,'btn','Bənzərini sifariş et'));return box}
+    if(p.demo&&p.demo.url)box.appendChild(liveBtn(p,'btn'));
+    else box.appendChild(waBtn(p,'btn'));
+    box.appendChild(offerBtn(p,'tlink'));
     return box;
   }
 
@@ -168,7 +168,7 @@
     b.appendChild(ct);w.appendChild(b);return w;
   }
   function device(p){
-    var box=el('div','pr-dev rv');box.appendChild(el('div','halo'));
+    var box=el('div','pr-dev rv');
     if(p.screen){var sp=el('div','sup');sp.appendChild(winDom(p));sp.appendChild(phoneDom(p));box.appendChild(sp);
       box.appendChild(el('p','dev-cap','Ekran maketi · nümunə məlumatlar'))}
     else if(p.shots&&p.shots.length){var f=el('div','fan');
@@ -186,22 +186,23 @@
 
   /* ---------- məhsul bloku ---------- */
   function productBlock(p,i){
-    var art=el('article','pr'+(i%2?' flip':'')+(i===0?' pr-main':''));art.id=p._id;art.setAttribute('aria-labelledby',p._id+'-n');
-    if(i===0)art.setAttribute('data-dark',''); /* flaqman tünd zonadadır — nav da tünd qalır */
+    /* bütün məhsullar eyni sxemdədir: solda mətn, sağda cihaz paneli */
+    var art=el('article','pr'+(i===0?' pr-main':''));art.id=p._id;art.setAttribute('aria-labelledby',p._id+'-n');
     var inn=el('div','wrap pr-in'),hd=el('header','pr-head rv');
     var tl=[].concat(p.title||[]);
-    var idx=el('p','pr-idx');idx.appendChild(el('b',null,n3(i)));idx.appendChild(el('i'));if(tl[0])idx.appendChild(el('span',null,tl[0]));hd.appendChild(idx);
+    var idx=el('p','pr-idx');if(p.status==='new')idx.appendChild(el('span','pill','Yeni'));if(tl[0])idx.appendChild(el('span',null,tl[0]));
+    if(idx.firstChild)hd.appendChild(idx);
     var h=el('h3','pr-name',p.name);h.id=p._id+'-n';hd.appendChild(h);
-    var tg=tagLine(p.tags,'pr-tags');if(p.status==='new')tg.insertBefore(el('span','pill','Yeni'),tg.firstChild);hd.appendChild(tg);
+    hd.appendChild(tagLine(p.tags,'pr-tags'));
     inn.appendChild(hd);inn.appendChild(device(p));
     var bd=el('div','pr-body rv');
     if(tl[1])bd.appendChild(el('p','pr-title',cap(tl[1])));
     if(p.lead)bd.appendChild(el('p','pr-lead',p.lead));
     if(p.parts&&p.parts.length){var ul=el('ul','pr-parts');
       p.parts.forEach(function(x){var li=el('li');li.appendChild(el('b',null,x[0]));if(x[1])li.appendChild(el('span',null,cap(x[1])));ul.appendChild(li)});bd.appendChild(ul)}
-    bd.appendChild(ctas(p,el('div','pr-cta')));
+    bd.appendChild(ctas(p,el('div','pr-cta acts')));
     inn.appendChild(bd);art.appendChild(inn);
-    if(p.flow&&p.flow.length){var fw=el('div','wrap');fw.appendChild(el('p','flow-h rv','Bir sifarişin yolu'));
+    if(p.flow&&p.flow.length){var fw=el('div','wrap flow-wrap');fw.appendChild(el('p','meta flow-h rv','Bir sifarişin yolu'));
       var ol=el('ol','flow rv');p.flow.forEach(function(x){var li=el('li');li.appendChild(el('strong',null,x[0]));if(x[1])li.appendChild(el('span',null,x[1]));ol.appendChild(li)});
       fw.appendChild(ol);art.appendChild(fw)}
     return art;
@@ -233,19 +234,21 @@
     /* layihələr */
     var ll=$('layList');
     if(ll){LAY.forEach(function(p){
-      var c=el('article','lay rv');c.id=p._id;
+      var c=el('article','lay card rv');c.id=p._id;
       var top=el('div','lay-top');top.appendChild(el('h3',null,p.name));top.appendChild(el('span','pill',p.kind==='case'?'Müştəri layihəsi':'Məhsul'));c.appendChild(top);
       var tl=[].concat(p.title||[]);if(tl.length){var t=el('p');t.appendChild(el('b',null,tl.join(' ')));c.appendChild(t)}
       if(p.caseNote||p.lead)c.appendChild(el('p',null,p.caseNote||p.lead));
-      var ca=el('div','lay-cta');
+      var ca=el('div','lay-cta acts');
       if(p.kind!=='case'&&p.demo&&p.demo.url)ca.appendChild(liveBtn(p,'tlink'));
       ca.appendChild(offerBtn(p,'tlink',p.kind==='case'?'Bənzərini sifariş et':'Təklif al'));
       c.appendChild(ca);ll.appendChild(c)});
       if(!LAY.length){var ls=$('layiheler');if(ls)ls.remove()}}
     /* tezliklə */
     if(SOON.length){var tz=$('tezlikle'),sec=el('section','sec'),w=el('div','wrap'),sl=el('div','soon-list');
-      var sh=el('header','sh rv');var k=el('p','kick','Tezliklə');sh.appendChild(k);w.appendChild(sh);
-      SOON.forEach(function(p){var c=el('div','soon-card rv');c.id=p._id;c.appendChild(el('h3',null,p.name));if(p.lead)c.appendChild(el('p',null,p.lead));sl.appendChild(c)});
+      var sh=el('header','sh rv'),k=el('p','sec-no');k.appendChild(el('b',null,'/'));k.appendChild(el('i'));k.lastChild.setAttribute('aria-hidden','true');
+      k.appendChild(el('span',null,'Tezliklə'));sh.appendChild(k);var h2=el('h2',null,'Hazırlanan proqramlar');h2.id='soonTitle';sh.appendChild(h2);w.appendChild(sh);
+      sec.setAttribute('aria-labelledby','soonTitle');
+      SOON.forEach(function(p){var c=el('div','soon-card card rv');c.id=p._id;c.appendChild(el('h3',null,p.name));if(p.lead)c.appendChild(el('p',null,p.lead));sl.appendChild(c)});
       w.appendChild(sl);sec.appendChild(w);tz.appendChild(sec)}
     /* alt hissə */
     var fp=$('footProd');
@@ -307,8 +310,8 @@
     fs.appendChild(cr);f.appendChild(fs);
     f.appendChild(field(pre+'mesaj','Mesaj','area',null,false,'Biznesiniz və ehtiyacınız haqqında bir neçə söz…'));
     var act=el('div','f-actions');
-    if(WA){var bw=el('button','btn btn-blue');bw.type='submit';bw.value='wa';bw.innerHTML=use('i-wa')+'WhatsApp-la göndər';act.appendChild(bw)}
-    if(EMAIL){var bm=el('button',WA?'btn btn-ghost':'btn btn-blue');bm.type='submit';bm.value='mail';bm.innerHTML='E-poçtla göndər'+use('i-arr');act.appendChild(bm)}
+    if(WA){var bw=el('button','btn');bw.type='submit';bw.value='wa';bw.innerHTML=use('i-wa')+'WhatsApp-la göndər';act.appendChild(bw)}
+    if(EMAIL){var bm=el('button',WA?'tlink':'btn');bm.type='submit';bm.value='mail';bm.innerHTML='E-poçtla göndər'+use('i-arr');act.appendChild(bm)}
     f.appendChild(act);
     f.appendChild(el('p','f-note',WA&&EMAIL?'Düymə WhatsApp-ı və ya e-poçt proqramınızı hazır mətnlə açır.'
       :WA?'Düymə WhatsApp-ı hazır mətnlə açır — yalnız «Göndər»i basın.'
@@ -423,10 +426,10 @@
     if(d.note){var n=el('div','dv-note');n.insertAdjacentHTML('beforeend',UI.info);n.appendChild(el('span',null,d.note));dvInfo.appendChild(n)}
     if(d.steps&&d.steps.length){dvInfo.appendChild(el('p','dv-h','Nəyi sınayın'));var ol=el('ol','dv-steps');
       d.steps.forEach(function(s){ol.appendChild(el('li',null,s))});dvInfo.appendChild(ol)}
-    var act=el('div','dv-act');
-    act.appendChild(offerBtn(p,'btn btn-blue'));
-    var nw=el('a','btn btn-ghost','Yeni vərəqdə aç ');nw.href=d.url;nw.target='_blank';nw.rel='noopener';nw.insertAdjacentHTML('beforeend',UI.ext);
-    nw.lastChild.setAttribute('width','18');nw.lastChild.setAttribute('height','18');
+    var act=el('div','dv-act acts');
+    act.appendChild(offerBtn(p,'btn'));
+    var nw=el('a','tlink','Yeni vərəqdə aç ');nw.href=d.url;nw.target='_blank';nw.rel='noopener';nw.insertAdjacentHTML('beforeend',UI.ext);
+    nw.lastChild.setAttribute('width','15');nw.lastChild.setAttribute('height','15');
     act.appendChild(nw);dvInfo.appendChild(act);
     dvInfo.appendChild(el('p','dv-small','Demoda nümunə məlumatlar var — real hesablara və serverlərə qoşulmur.'));
   }
@@ -511,9 +514,9 @@
       var tl=[].concat(p.title||[]);if(tl.length)c.appendChild(el('p','fd-title',tl.join(' ')));
       if(p.parts&&p.parts.length){var ul=el('ul','fd-parts');
         p.parts.slice(0,3).forEach(function(x){var li=el('li');li.appendChild(el('b',null,x[0]));if(x[1])li.appendChild(D.createTextNode(' — '+x[1]));ul.appendChild(li)});c.appendChild(ul)}
-      var cta=el('div','fd-cta');
-      if(p===CUSTOM){cta.appendChild(offerBtn(p,'btn btn-blue','Layihənizi danışaq'));var sv=el('a','btn btn-ghost','Xidmətlər');sv.href='#xidmetler';cta.appendChild(sv)}
-      else{ctas(p,cta);var mo=el('a','btn btn-ghost','Ətraflı');mo.href='#'+p._id;cta.appendChild(mo)}
+      var cta=el('div','fd-cta acts');
+      if(p===CUSTOM){cta.appendChild(offerBtn(p,'btn','Layihənizi danışaq'));var sv=el('a','tlink','Xidmətlər');sv.href='#xidmetler';cta.appendChild(sv)}
+      else{ctas(p,cta);var mo=el('a','tlink','Ətraflı');mo.href='#'+p._id;cta.appendChild(mo)}
       c.appendChild(cta);out.appendChild(c);
       if(scroll&&innerWidth<1024){var r=out.getBoundingClientRect();
         if(r.top>innerHeight*.5||r.top<0)out.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
@@ -529,6 +532,9 @@
       fab.classList.toggle('off',!!(seen.c||seen.h))},{threshold:.1});
     if(ct)fio.observe(ct);if(hcta)fio.observe(hcta);
   }
+
+  /* bölmə etiketləri «/ 02», «/ 03»… — hero «/ 01»-dir; JS-in sildiyi və ya əlavə etdiyi bölmədən sonra da ardıcıl qalsın */
+  [].forEach.call(D.querySelectorAll('main .sec-no b'),function(b,i){b.textContent='/ '+('0'+(i+2)).slice(-2)});
 
   /* ============================================================
      GİRİŞLƏR — yalnız ekrandan aşağıda olan elementlər (transform/opacity)
