@@ -115,7 +115,7 @@ body{padding-left:var(--rail)}
 /* fon videosu (index.html → .hero-art > video.hero-video; mənbələri app.js qoşur).
    Telefonda mətnin altında, yuxarı kənarı tündə əriyir; kompüterdə bütün hero-nun fonu.
    Üstündə kömür rəngli qradiyent — menyu, başlıq və yan siyahı oxunaqlı qalsın. */
-.hero-art{position:relative;z-index:1;order:2;height:400px;margin-top:-64px;pointer-events:none;overflow:hidden;background:#10141a;
+.hero-art{position:relative;z-index:1;order:2;height:400px;margin-top:-64px;pointer-events:none;overflow:hidden;background:#161412;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);mask-image:linear-gradient(180deg,transparent,#000 34%)}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:92% 30%}
 /* iOS «enerjiyə qənaət» rejimində avtoplay bloklananda böyük ▶ düyməsi çıxmasın — poster qalır */
