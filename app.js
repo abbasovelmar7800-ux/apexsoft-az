@@ -12,6 +12,25 @@
   /* Google şrifti ilk çəkilişi gözlətməsin (index.html-də media="print") */
   var fc0=$('fontCss');if(fc0)fc0.media='all';
 
+  /* HERO FON VİDEOSU — mənbələr yalnız burada qoşulur (index.html-də data-src).
+     «Hərəkəti azalt» və ya Save-Data açıqdırsa heç nə yüklənmir, poster qalır.
+     data-media: dar ekranda 720p, genişdə 1080p; brauzer WebM-i oynada bilmirsə MP4-ü götürür. */
+  (function(){
+    var v=$('heroVideo');if(!v||!v.play)return;
+    var cn=navigator.connection||{};
+    if(calm||cn.saveData)return;
+    [].slice.call(v.querySelectorAll('source[data-src]')).forEach(function(s){
+      if(matchMedia(s.getAttribute('data-media')||'all').matches)s.src=s.getAttribute('data-src');else v.removeChild(s)});
+    var off=false;
+    function go(){if(off)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    v.muted=true;v.load();go();
+    /* ekrandan çıxanda dayanır (batareya/CPU), qayıdanda davam edir */
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(es[0].isIntersecting)go();else v.pause()}).observe(v);
+    /* istifadəçi sonradan «hərəkəti azalt»ı açsa */
+    var mq=matchMedia('(prefers-reduced-motion: reduce)');
+    if(mq.addEventListener)mq.addEventListener('change',function(e){off=e.matches;if(off)v.pause();else go()});
+  })();
+
   /* Qalan hər şey ilk çəkilişdən SONRA qurulur — zəif telefonda hero dərhal görünsün.
      (Məhsul bölmələri ekrandan aşağıdadır, ona görə yerdəyişmə olmur.) */
   function later(){if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(main,0)});else setTimeout(main,0)}

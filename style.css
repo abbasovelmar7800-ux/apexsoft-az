@@ -112,12 +112,16 @@ body{padding-left:var(--rail)}
 .hero-link:hover svg{transform:translateX(3px)}
 .hero-link.mute{color:#CFCAC3}
 
-/* fiqur: bir <img> — real foto ilə əvəz etmək üçün yalnız src dəyişir */
-.hero-art{position:relative;z-index:1;order:2;height:360px;margin-top:-8px;pointer-events:none}
-.hero-art::before{content:"";position:absolute;left:50%;top:42%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(201,138,91,.16),rgba(201,138,91,0) 70%)}
-.hero-fig{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);
-  -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+/* fon videosu (index.html → .hero-art > video.hero-video; mənbələri app.js qoşur).
+   Telefonda mətnin altında, yuxarı kənarı tündə əriyir; kompüterdə bütün hero-nun fonu.
+   Üstündə kömür rəngli qradiyent — menyu, başlıq və yan siyahı oxunaqlı qalsın. */
+.hero-art{position:relative;z-index:1;order:2;height:400px;margin-top:-64px;pointer-events:none;overflow:hidden;background:#10141a;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);mask-image:linear-gradient(180deg,transparent,#000 34%)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:92% 30%}
+/* iOS «enerjiyə qənaət» rejimində avtoplay bloklananda böyük ▶ düyməsi çıxmasın — poster qalır */
+.hero-video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+.hero-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,#262626 0,rgba(38,38,38,0) 26%),linear-gradient(90deg,rgba(24,24,24,.5),rgba(24,24,24,0) 45%),rgba(20,20,20,.18)}
 
 /* alt zolaq: məhsullar + şəkil + xəbərlər */
 .strip{position:relative;z-index:3;order:3;background:#262626}
@@ -141,7 +145,7 @@ body{padding-left:var(--rail)}
 .strip-news .sp-more{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;font:600 11px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--cu)}
 
 @media (min-width:600px){
-  .hero-art{height:460px}
+  .hero-art{height:480px}
   .strip-track{grid-auto-columns:calc(50% - 10px)}
 }
 @media (min-width:1024px){
@@ -153,10 +157,14 @@ body{padding-left:var(--rail)}
   .hero-txt{grid-column:3;margin:0 0 40px}
   .hero-h{font-size:clamp(48px,4.6vw,80px)}
   .hero-lead{font-size:15px}
-  .hero-art{position:absolute;left:0;right:0;top:56px;bottom:var(--strip);height:auto;margin:0}
-  .hero-art::before{left:41%;top:40%;width:760px;height:760px;margin:-380px 0 0 -380px}
-  .hero-fig{left:41%}
-  .hero-fig{-webkit-mask-image:none;mask-image:none}
+  .hero-art{position:absolute;left:0;right:0;top:0;bottom:var(--strip);height:auto;margin:0;-webkit-mask-image:none;mask-image:none}
+  .hero-video{object-position:50% 40%}
+  .hero-art::after{background:
+    linear-gradient(180deg,rgba(22,22,22,.8) 0,rgba(22,22,22,0) 170px),
+    linear-gradient(90deg,rgba(22,22,22,.85) 0,rgba(22,22,22,.4) 26%,rgba(22,22,22,0) 46%),
+    linear-gradient(270deg,rgba(22,22,22,.82) 0,rgba(22,22,22,.5) 30%,rgba(22,22,22,0) 56%),
+    linear-gradient(0deg,rgba(38,38,38,.85) 0,rgba(38,38,38,0) 140px),
+    rgba(20,20,20,.12)}
   .strip{position:absolute;left:0;right:0;bottom:0;height:var(--strip);display:grid;grid-template-columns:minmax(0,1fr) clamp(160px,15vw,230px) minmax(300px,27%)}
   .strip-prods{padding:34px clamp(32px,4.4vw,72px) 18px}
   .strip-track{grid-auto-columns:calc(50% - 20px);gap:40px;margin-top:22px}
@@ -508,6 +516,8 @@ body{padding-left:var(--rail)}
 .foot-legal{display:flex;flex-direction:column;gap:6px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line-d);font-size:14px}
 .f-priv{display:flex;flex-direction:column}
 .f-priv a{font-size:14px}
+.f-legal-l{display:flex;flex-direction:column;gap:2px}
+.f-cred{font-size:12px;letter-spacing:.02em;color:#8A857F}
 @media (min-width:560px){.foot-grid{grid-template-columns:1fr 1fr}}
 @media (min-width:800px){
   .foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}

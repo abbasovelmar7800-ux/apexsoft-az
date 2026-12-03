@@ -31,10 +31,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- şrift ekranın ilk çəkilişini gözlətmir: app.js media="all" edir -->
 <link rel="stylesheet" id="fontCss" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&amp;display=swap" media="print">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="preload" as="image" href="video/hero-kapuson-poster.webp" media="(min-width:1024px)" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=22">
 <script src="config.js?v=3" defer></script>
 <script src="products.js?v=15" defer></script>
-<script src="app.js?v=21" defer></script>
+<script src="app.js?v=22" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -111,9 +112,17 @@
 
   <!-- ============ HERO (tünd minimal) ============ -->
   <section class="hero" aria-labelledby="heroTitle">
-    <!-- fiqur: öz SVG illüstrasiyamız. Foto ilə əvəz etmək üçün yalnız src-ni dəyişin (şəffaf fonlu PNG/WebP, arxadan görünüş) -->
+    <!-- fon videosu: «Video: TREEDEO.ST / Pexels» (Pexels License, 10 san. dövrə, səssiz).
+         Mənbələri app.js qoşur (data-src → src): dar ekranda 720p, genişdə 1080p, WebM olmasa MP4.
+         «Hərəkəti azalt» (prefers-reduced-motion) və ya Save-Data açıqdırsa video yüklənmir — yalnız poster.
+         Köhnə SVG fiqur img/hero-figur.svg-də qalır (indi göstərilmir). -->
     <div class="hero-art" aria-hidden="true">
-      <img class="hero-fig" src="img/hero-figur.svg" alt="" width="600" height="700" fetchpriority="high" decoding="async">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="video/hero-kapuson-poster.webp" width="1920" height="1080" disablepictureinpicture disableremoteplayback tabindex="-1">
+        <source data-src="video/hero-kapuson-1080.webm" data-media="(min-width:1024px)" type='video/webm; codecs="vp9"'>
+        <source data-src="video/hero-kapuson-1080.mp4" data-media="(min-width:1024px)" type="video/mp4">
+        <source data-src="video/hero-kapuson-720.webm" data-media="(max-width:1023.98px)" type='video/webm; codecs="vp9"'>
+        <source data-src="video/hero-kapuson-720.mp4" data-media="(max-width:1023.98px)" type="video/mp4">
+      </video>
     </div>
     <div class="hero-in">
       <div class="hero-side">
@@ -392,7 +401,7 @@
     </div>
   </div>
   <div class="wrap foot-legal">
-    <span>© <span id="year">2026</span> ApexSoft MMC</span>
+    <div class="f-legal-l"><span>© <span id="year">2026</span> ApexSoft MMC</span><small class="f-cred">Video: TREEDEO.ST / Pexels</small></div>
     <nav class="f-priv" aria-label="Məxfilik siyasəti">
       <a href="/mobil-erp/mexfilik/">Apex Mobil ERP — məxfilik siyasəti</a>
       <a href="/tendir/mexfilik/">Apex Təndir ERP — məxfilik siyasəti</a>
