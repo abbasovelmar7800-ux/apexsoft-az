@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700">
+  <!-- ApexSoft — hero fiquru: kapüşonlu proqramçı, arxadan görünüş. Öz illüstrasiyamızdır (foto deyil).
+       Real foto ilə əvəz etmək üçün index.html-də .hero-fig şəklinin src-ni dəyişin. -->
+  <defs>
+    <path id="sil" d="M0 700C4 616 32 552 86 518C128 492 172 478 204 458C212 440 206 420 194 398C176 360 164 314 164 262C164 186 196 122 250 90C268 79 284 70 300 64C316 70 332 79 350 90C404 122 436 186 436 262C436 314 424 360 406 398C394 420 388 440 396 458C428 478 472 492 514 518C568 552 596 616 600 700Z"/>
+    <path id="hood" d="M204 458C212 440 206 420 194 398C176 360 164 314 164 262C164 186 196 122 250 90C268 79 284 70 300 64C316 70 332 79 350 90C404 122 436 186 436 262C436 314 424 360 406 398C394 420 388 440 396 458C398 486 388 510 368 524C348 536 324 540 300 540C276 540 252 536 232 524C212 510 202 486 204 458Z"/>
+    <clipPath id="clipSil"><use href="#sil"/></clipPath>
+    <clipPath id="clipHood"><use href="#hood"/></clipPath>
+
+    <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c2b2a"/><stop offset=".5" stop-color="#1b1b1b"/><stop offset="1" stop-color="#0f0f0f"/>
+    </linearGradient>
+    <radialGradient id="hoodG" cx=".36" cy=".2" r=".9">
+      <stop offset="0" stop-color="#47433f"/><stop offset=".3" stop-color="#2e2c2a"/><stop offset=".7" stop-color="#1a1a1a"/><stop offset="1" stop-color="#111"/>
+    </radialGradient>
+    <linearGradient id="coreG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".2"/>
+    </linearGradient>
+    <radialGradient id="shoulderL" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#5a5550" stop-opacity=".5"/><stop offset="1" stop-color="#5a5550" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shoulderR" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#c98a5b" stop-opacity=".22"/><stop offset="1" stop-color="#c98a5b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121212" stop-opacity="0"/><stop offset="1" stop-color="#121212" stop-opacity=".9"/>
+    </linearGradient>
+
+    <!-- kənar işıqları: soyuq (sol-yuxarı) və isti (sağ, ekranın işığı) -->
+    <linearGradient id="rimWarmG" x1=".35" y1=".85" x2="1" y2=".05">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="rimCoolG" x1=".65" y1=".8" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/>
+    </linearGradient>
+    <mask id="mWarm" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="700"><rect width="600" height="700" fill="url(#rimWarmG)"/></mask>
+    <mask id="mCool" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="700"><rect width="600" height="700" fill="url(#rimCoolG)"/></mask>
+
+    <filter id="b2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="b5" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="b12" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <!-- gövdə -->
+  <use href="#sil" fill="url(#bodyG)"/>
+  <g clip-path="url(#clipSil)">
+    <ellipse cx="96" cy="540" rx="120" ry="70" fill="url(#shoulderL)"/>
+    <ellipse cx="508" cy="540" rx="120" ry="70" fill="url(#shoulderR)"/>
+    <!-- raqlan tikişləri və qırışlar -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M232 478C190 540 160 610 148 700" stroke="#0a0a0a" stroke-width="2.2" opacity=".75"/>
+      <path d="M234 482C192 544 163 612 151 700" stroke="#fff" stroke-width="1" opacity=".05"/>
+      <path d="M368 478C410 540 440 610 452 700" stroke="#0a0a0a" stroke-width="2.2" opacity=".75"/>
+      <path d="M366 482C408 544 437 612 449 700" stroke="#fff" stroke-width="1" opacity=".05"/>
+      <g filter="url(#b5)" stroke="#000" opacity=".45">
+        <path d="M120 600C150 630 168 660 176 700" stroke-width="10"/>
+        <path d="M480 600C452 632 436 662 428 700" stroke-width="10"/>
+        <path d="M300 560C296 610 298 650 300 700" stroke-width="16"/>
+      </g>
+    </g>
+    <!-- kapüşonun belə saldığı kölgə -->
+    <ellipse cx="300" cy="552" rx="112" ry="24" fill="#000" opacity=".55" filter="url(#b12)"/>
+  </g>
+
+  <!-- kapüşon -->
+  <use href="#hood" fill="url(#hoodG)"/>
+  <g clip-path="url(#clipHood)">
+    <rect x="160" y="40" width="280" height="510" fill="url(#coreG)"/>
+    <g fill="none" stroke-linecap="round">
+      <!-- orta zolaq (3 hissəli kapüşon) bir az işıqlı -->
+      <path d="M293 68C270 124 260 200 262 300C264 400 268 470 272 540L328 540C332 470 336 400 338 300C340 200 330 124 307 68Z" fill="#fff" stroke="none" opacity=".025"/>
+      <g filter="url(#b5)" stroke="#000" opacity=".55">
+        <path d="M198 372C228 398 248 430 256 474" stroke-width="10"/>
+        <path d="M404 366C376 392 356 424 348 466" stroke-width="10"/>
+        <path d="M222 474C258 494 342 496 380 470" stroke-width="9"/>
+      </g>
+      <g filter="url(#b2)" stroke="#fff" opacity=".08">
+        <path d="M190 362C222 388 242 422 250 466" stroke-width="3"/>
+        <path d="M214 462C254 484 340 486 384 460" stroke-width="2.5"/>
+      </g>
+      <!-- tikişlər -->
+      <path d="M293 68C270 124 260 200 262 300C264 400 268 470 272 540" stroke="#0a0a0a" stroke-width="2" opacity=".85"/>
+      <path d="M307 68C330 124 340 200 338 300C336 400 332 470 328 540" stroke="#0a0a0a" stroke-width="2" opacity=".85"/>
+      <path d="M296 74C275 128 266 202 268 300C270 400 274 470 278 540" stroke="#fff" stroke-width="1" stroke-dasharray="3 4" opacity=".09"/>
+      <path d="M304 74C325 128 334 202 332 300C330 400 326 470 322 540" stroke="#fff" stroke-width="1" stroke-dasharray="3 4" opacity=".09"/>
+    </g>
+  </g>
+  <!-- kapüşonun alt kənarı (qalınlıq) -->
+  <path d="M232 524C252 536 276 540 300 540C324 540 348 536 368 524" fill="none" stroke="#070707" stroke-width="3" opacity=".9"/>
+  <path d="M232 518C252 531 277 535 300 535C323 535 348 531 368 518" fill="none" stroke="#fff" stroke-width="1.2" opacity=".08"/>
+
+  <!-- kənar işıqları -->
+  <g clip-path="url(#clipSil)">
+    <use href="#sil" fill="none" stroke="#e3a676" stroke-width="12" filter="url(#b5)" mask="url(#mWarm)" opacity=".85"/>
+    <use href="#hood" fill="none" stroke="#e3a676" stroke-width="8" filter="url(#b5)" mask="url(#mWarm)" opacity=".55"/>
+    <use href="#sil" fill="none" stroke="#cfd3d8" stroke-width="10" filter="url(#b5)" mask="url(#mCool)" opacity=".45"/>
+    <use href="#sil" fill="none" stroke="#f1c49c" stroke-width="2" mask="url(#mWarm)" opacity=".5"/>
+    <!-- aşağı sönmə + dən -->
+    <rect x="0" y="540" width="600" height="160" fill="url(#fadeB)"/>
+    <rect width="600" height="700" filter="url(#grain)" opacity=".09"/>
+  </g>
+</svg>

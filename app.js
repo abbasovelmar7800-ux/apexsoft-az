@@ -1,4 +1,4 @@
-/* ApexSoft — variant B «Yüngül». Kitabxanasız, kiçik. Məhsullar products.js-dən, əlaqə config.js-dən. */
+/* ApexSoft — «Qaranlıq minimal» dizayn. Kitabxanasız, kiçik. Məhsullar products.js-dən, əlaqə config.js-dən. */
 (function(){
   'use strict';
   var D=document,body=D.body;
@@ -87,7 +87,7 @@
   /* bütün [data-wa] düymələri config.js-dəki nömrəyə; nömrə yoxdursa — əlaqə bölməsinə */
   [].forEach.call(D.querySelectorAll('[data-wa]'),function(a){
     if(WA){a.href=waUrl(a.getAttribute('data-wa'))}
-    else if(a.id==='waFab'||a.closest('.nav'))a.hidden=true;
+    else if(a.id==='waFab'||a.closest('.top,.rail'))a.hidden=true;
     else{a.href='#elaqe';a.removeAttribute('target');a.lastChild.nodeValue='Bizə yazın'}
   });
   var ctNum=$('ctNum');if(ctNum){if(PHONE)ctNum.textContent=PHONE;else ctNum.remove()}
@@ -191,13 +191,26 @@
   (function render(){
     var list=$('prodList');
     if(list)MAIN.forEach(function(p,i){list.appendChild(productBlock(p,i))});
-    /* hero zolağı */
-    var hp=$('heroProds');
-    if(hp){MAIN.forEach(function(p,i){
-      var a=el('a','hp');a.href='#'+p._id;a.appendChild(el('b',null,n3(i)));
-      var s=el('span');s.appendChild(el('strong',null,p.name));if(p.title&&p.title[0])s.appendChild(el('small',null,p.title[0]));a.appendChild(s);
-      a.insertAdjacentHTML('beforeend',use('i-arr'));hp.appendChild(a)});
-      if(!MAIN.length)hp.remove()}
+    /* hero alt zolağı — məhsullar (products.js) + nöqtələr */
+    var tr=$('stripTrack'),dots=$('stripDots');
+    if(tr){MAIN.forEach(function(p){
+      var a=el('a','sp');a.href='#'+p._id;
+      if(p.title&&p.title[0])a.appendChild(el('small',null,cap(p.title[0])));
+      a.appendChild(el('b',null,p.name));a.appendChild(el('em',null,'Ətraflı'));tr.appendChild(a)});
+      if(!MAIN.length){var sp0=tr.closest('.strip-prods');if(sp0)sp0.remove()}
+      else if(dots){
+        var per=1,pn=1,raf=0;
+        var gap=function(){return parseFloat(getComputedStyle(tr).columnGap)||0};
+        var stepW=function(){var it=tr.firstElementChild;return it?it.offsetWidth+gap():1};
+        var sync=function(){raf=0;var w=stepW();per=Math.max(1,Math.round((tr.clientWidth+gap())/w));pn=Math.ceil(tr.children.length/per);
+          if(dots.children.length!==pn){dots.textContent='';for(var i=0;i<pn;i++)(function(i){var b=el('button');b.type='button';b.setAttribute('aria-label','Məhsullar, hissə '+(i+1));
+            b.addEventListener('click',function(){tr.scrollTo({left:i*per*stepW(),behavior:calm?'auto':'smooth'})});dots.appendChild(b)})(i)}
+          dots.hidden=pn<2;var cur=Math.min(pn-1,Math.round(tr.scrollLeft/(per*w)));
+          if(tr.scrollLeft>0&&tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)cur=pn-1;
+          [].forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',String(k===cur))})};
+        var later2=function(){if(!raf)raf=requestAnimationFrame(sync)};
+        tr.addEventListener('scroll',later2,{passive:true});addEventListener('resize',later2);sync();
+      }}
     /* layihələr */
     var ll=$('layList');
     if(ll){LAY.forEach(function(p){
@@ -488,27 +501,7 @@
     }
   })();
 
-  /* ============================================================
-     NAV — tünd bölmələrin ([data-dark]) üstündə tünd, açıq fonda açıq;
-     aşağı sürüşəndə gizlənir. Ekranın yuxarısındakı nazik zolağa baxırıq.
-     ============================================================ */
-  var hero=D.querySelector('.hero');
-  if(nav&&'IntersectionObserver' in window){
-    var dz=[].slice.call(D.querySelectorAll('[data-dark]'));
-    var nio=new IntersectionObserver(function(es){
-      es.forEach(function(e){e.target._dk=e.isIntersecting});
-      nav.classList.toggle('light',!dz.some(function(x){return x._dk}));
-    },{rootMargin:'-4% 0px -95% 0px'});
-    dz.forEach(function(x){nio.observe(x)});
-  }
-  var lastY=scrollY,fab=$('waFab'),ticking=false;
-  addEventListener('scroll',function(){
-    if(ticking)return;ticking=true;
-    requestAnimationFrame(function(){ticking=false;var y=scrollY;
-      if(nav&&(!mnav||mnav.hidden)){if(y>240&&y>lastY+4)nav.classList.add('hide');else if(y<lastY-4||y<240)nav.classList.remove('hide')}
-      lastY=y});
-  },{passive:true});
-  /* WhatsApp düyməsi əlaqə bölməsində gizlənir (orada böyük düymə var) */
+  var fab=$('waFab');
   /* WhatsApp düyməsi hero düymələri və əlaqə bölməsi görünəndə gizlənir (orada böyük düymə var) */
   var ct=$('elaqe'),hcta=D.querySelector('.hero-cta');
   if(fab&&'IntersectionObserver' in window){
@@ -516,112 +509,6 @@
     var fio=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target===ct?'c':'h']=e.isIntersecting});
       fab.classList.toggle('off',!!(seen.c||seen.h))},{threshold:.1});
     if(ct)fio.observe(ct);if(hcta)fio.observe(hcta);
-  }
-
-  /* ============================================================
-     HERO TELEFONU — xəttlər (callout) + masaüstündə yüngül əyilmə
-     ============================================================ */
-  var dev=$('heroDev'),p3=$('p3'),scr=$('p3scr'),co=$('co');
-  var CO=[
-    {t:'Növbə',fx:.12,fy:.057,side:'l',ly:.1},
-    {t:'Ədəd',fx:.28,fy:.186,side:'l',ly:.4},
-    {t:'İstehsal',fx:.305,fy:.958,side:'l',ly:.84},
-    {t:'Barkod',fx:.71,fy:.038,side:'r',ly:.2,wide:1},
-    {t:'Çəki ilə',fx:.875,fy:.62,side:'r',ly:.66,wide:1}
-  ];
-  var NS='http://www.w3.org/2000/svg';
-  if(dev&&p3&&scr&&co){
-    var sv=D.createElementNS(NS,'svg'),probes=[];
-    co.appendChild(sv);
-    CO.forEach(function(c){
-      var g=D.createElementNS(NS,'g');if(c.wide)g.setAttribute('class','wide');
-      var path=D.createElementNS(NS,'path'),r=D.createElementNS(NS,'circle'),d=D.createElementNS(NS,'circle');
-      r.setAttribute('class','r');r.setAttribute('r','7');d.setAttribute('class','d');d.setAttribute('r','2.6');
-      g.appendChild(path);g.appendChild(r);g.appendChild(d);sv.appendChild(g);
-      var lb=el('span','co-t'+(c.side==='r'?' r':'')+(c.wide?' wide':''),c.t);co.appendChild(lb);
-      probes.push({c:c,path:path,r:r,d:d,lb:lb,g:g});
-    });
-    /* Xətlərin ucları DOM-dan oxunmur: telefonun 3D çevrilməsi (perspective + rotateX/Y/Z) burada
-       riyazi olaraq proyeksiya edilir. Ölçülər yalnız açılışda/ölçü dəyişəndə oxunur, sürüşmə zamanı
-       heç bir layout işi yoxdur; yazılar transform ilə yerini dəyişir — zəif telefonda da hamar. */
-    var stage=p3.parentNode,L={},A={rx:7,ry:-21,rz:2.5,ty:0},svW=0,svH=0;
-    var measure=function(){
-      var cs=getComputedStyle(stage),po=String(cs.perspectiveOrigin).split(' ');
-      L.d=parseFloat(cs.perspective)||1400;L.ox=parseFloat(po[0])||0;L.oy=parseFloat(po[1])||0;
-      L.x=p3.offsetLeft;L.y=p3.offsetTop;L.w=p3.offsetWidth;L.h=p3.offsetHeight;
-      L.sx=scr.offsetLeft;L.sy=scr.offsetTop;L.sw=scr.offsetWidth;L.sh=scr.offsetHeight;
-      L.W=dev.offsetWidth;L.H=dev.offsetHeight;
-      probes.forEach(function(o){o.w=o.lb.offsetWidth;o.h=o.lb.offsetHeight});
-    };
-    var proj=function(px,py){
-      var R=Math.PI/180,x=px-L.w/2,y=py-L.h/2,z=0,c,s,t;
-      c=Math.cos(A.rz*R);s=Math.sin(A.rz*R);t=x*c-y*s;y=x*s+y*c;x=t;           /* rotateZ */
-      c=Math.cos(A.ry*R);s=Math.sin(A.ry*R);t=x*c+z*s;z=-x*s+z*c;x=t;          /* rotateY */
-      c=Math.cos(A.rx*R);s=Math.sin(A.rx*R);t=y*c-z*s;z=y*s+z*c;y=t;           /* rotateX */
-      x+=L.x+L.w/2;y+=L.y+L.h/2+A.ty;var k=L.d/(L.d-z);                        /* translate + perspective */
-      return [L.ox+(x-L.ox)*k,L.oy+(y-L.oy)*k];
-    };
-    var draw=function(){
-      if(!L.w)return;
-      if(L.W!==svW||L.H!==svH){svW=L.W;svH=L.H;sv.setAttribute('width',svW);sv.setAttribute('height',svH)}
-      var q=[proj(0,0),proj(L.w,0),proj(L.w,L.h),proj(0,L.h)];
-      var fl=Math.min(q[0][0],q[1][0],q[2][0],q[3][0]),fr=Math.max(q[0][0],q[1][0],q[2][0],q[3][0]);
-      var ft=Math.min(q[0][1],q[1][1],q[2][1],q[3][1]),fb=Math.max(q[0][1],q[1][1],q[2][1],q[3][1]);
-      var showWide=innerWidth>=600,gap=innerWidth<600?14:30;
-      probes.forEach(function(o){
-        var c=o.c;if(c.wide&&!showWide)return;
-        if(!o.w){o.w=o.lb.offsetWidth;o.h=o.lb.offsetHeight}
-        var a=proj(L.sx+L.sw*c.fx,L.sy+L.sh*c.fy),ax=a[0],ay=a[1];
-        var ly=ft+(fb-ft)*c.ly;
-        var ex=c.side==='l'?fl-gap*.4:fr+gap*.4;
-        var lx=c.side==='l'?fl-gap:fr+gap;
-        o.path.setAttribute('d','M'+ax.toFixed(1)+' '+ay.toFixed(1)+'L'+ex.toFixed(1)+' '+ly.toFixed(1)+'L'+lx.toFixed(1)+' '+ly.toFixed(1));
-        o.r.setAttribute('cx',ax.toFixed(1));o.r.setAttribute('cy',ay.toFixed(1));o.d.setAttribute('cx',ax.toFixed(1));o.d.setAttribute('cy',ay.toFixed(1));
-        var x=c.side==='l'?lx-8-o.w:lx+8;
-        o.lb.style.transform='translate3d('+x.toFixed(1)+'px,'+(ly-o.h/2).toFixed(1)+'px,0)';
-      });
-    };
-    /* telefon sürüşdürdükcə fırlanır və yuxarı qalxır (istinad saytlarındakı kimi), masaüstündə siçana da baxır.
-       Yalnız transform. reduced-motion-da telefon sabitdir (CSS-dəki eyni bucaqlar). */
-    /* «Stansiya»: telefon ekranın ortasına çatana qədər sabitdir və yazılar görünür (sürüşmədə heç nə
-       yenidən çəkilmir). Sonra telefon fırlanıb yuxarı qalxır, yazılar isə sönür — yalnız bu qısa
-       aralıqda xətlər hər kadrda yenilənir. */
-    var cur={x:0,y:0,s:0},tgt={x:0,y:0,s:0},run=false,s0=0,span=600,coOp=1;
-    var apply=function(){
-      A.ty=-cur.s*34;A.rx=7+cur.x+cur.s*6;A.ry=-21+cur.y+cur.s*30;A.rz=2.5-cur.s*4.5;
-      p3.style.transform='translate3d(0,'+A.ty.toFixed(1)+'px,0) rotateX('+A.rx.toFixed(2)+'deg) rotateY('+A.ry.toFixed(2)+'deg) rotateZ('+A.rz.toFixed(2)+'deg)';
-      var op=Math.max(0,1-cur.s*4);
-      if(op!==coOp){coOp=op;co.style.opacity=op.toFixed(3)}
-      if(op>0)draw();
-    };
-    var step=function(){
-      var d=0;['x','y','s'].forEach(function(k){var v=tgt[k]-cur[k];cur[k]+=v*.16;d+=Math.abs(v)});
-      if(d<.004){cur.x=tgt.x;cur.y=tgt.y;cur.s=tgt.s}
-      apply();
-      if(d>=.004)requestAnimationFrame(step);else run=false;
-    };
-    var go=function(){if(!run){run=true;requestAnimationFrame(step)}};
-    var place=function(){
-      var top=dev.getBoundingClientRect().top+scrollY;
-      s0=Math.max(0,top+L.y+L.h/2-innerHeight/2);span=Math.max(320,innerHeight*.75);
-    };
-    var sp=function(){tgt.s=Math.max(0,Math.min(1,(scrollY-s0)/span))};
-    measure();draw();requestAnimationFrame(function(){draw();co.classList.add('on')});
-    addEventListener('resize',function(){measure();place();sp();draw();go()});
-    if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){measure();draw()});
-    if(D.fonts&&D.fonts.addEventListener)D.fonts.addEventListener('loadingdone',function(){measure();place();draw()});
-    if(!calm&&hero){
-      p3.classList.add('js');place();sp();cur.s=tgt.s;apply();
-      setTimeout(function(){co.style.transition='none'},900); /* ilk görünmədən sonra sönmə sürüşməyə bağlıdır */
-      addEventListener('scroll',function(){if(scrollY>s0+span*1.3&&cur.s>=1)return;sp();if(tgt.s!==cur.s)go()},{passive:true});
-      if(fine){
-        hero.addEventListener('pointermove',function(e){
-          var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-          tgt.y=x*7;tgt.x=-y*5;go();
-        });
-        hero.addEventListener('pointerleave',function(){tgt.x=0;tgt.y=0;go()});
-      }
-    }
   }
 
   /* ============================================================

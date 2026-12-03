@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#050A16">
+<meta name="theme-color" content="#1c1c1c">
 <title>ApexSoft — Biznesiniz üçün proqram həlləri</title>
 <meta name="description" content="ApexSoft MMC — Azərbaycan biznesləri üçün proqram həlləri: distribusiya üçün ApexSupply, topdan satış üçün Apex Mobil ERP, çörək sexləri üçün Apex Təndir ERP. Mobil tətbiq, veb sayt və 1C inteqrasiyası.">
 <link rel="canonical" href="https://apexsoft.az/">
@@ -30,11 +30,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- şrift ekranın ilk çəkilişini gözlətmir: app.js media="all" edir -->
-<link rel="stylesheet" id="fontCss" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&amp;display=swap" media="print">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" id="fontCss" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&amp;display=swap" media="print">
+<link rel="stylesheet" href="style.css?v=21">
 <script src="config.js?v=3" defer></script>
 <script src="products.js?v=15" defer></script>
-<script src="app.js?v=20" defer></script>
+<script src="app.js?v=21" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,79 +71,89 @@
   </defs>
 </svg>
 
-<!-- ============ NAV ============ -->
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#main" aria-label="ApexSoft — yuxarı"><svg class="logo" viewBox="0 0 434.65 100" aria-hidden="true"><use href="#logo"/></svg></a>
-    <nav class="nav-links" aria-label="Əsas menyu">
-      <a href="#mehsullar">Məhsullar</a>
-      <a href="#xidmetler">Xidmətlər</a>
-      <a href="#proses">Necə işləyirik</a>
-      <a href="#sual">Sual-cavab</a>
-      <a href="#elaqe">Əlaqə</a>
-    </nav>
-    <a class="nav-wa" data-wa href="https://wa.me/994514111277" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
-    <button class="burger" id="burger" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
-  </div>
-  <div class="mnav" id="mnav" hidden>
-    <div class="wrap">
-      <a href="#mehsullar">Məhsullar</a>
-      <a href="#uygun">Sizə hansı uyğundur?</a>
-      <a href="#xidmetler">Xidmətlər</a>
-      <a href="#proses">Necə işləyirik</a>
-      <a href="#sual">Sual-cavab</a>
-      <a href="#elaqe">Əlaqə</a>
-    </div>
-  </div>
+<!-- ============ SOL RELS: menyu + sosial şəbəkələr ============ -->
+<aside class="rail" aria-label="Menyu və sosial şəbəkələr">
+  <button class="burger" id="burger" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+  <ul class="rail-soc">
+    <li><a data-wa href="https://wa.me/994514111277" target="_blank" rel="noopener">WhatsApp</a></li>
+    <li><a href="https://tiktok.com/@apexsoft.az" target="_blank" rel="noopener">TikTok</a></li>
+    <li><a href="https://instagram.com/apexsoft.az" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+</aside>
+<div class="mnav" id="mnav" hidden>
+  <p class="mnav-k">Menyu</p>
+  <nav aria-label="Bütün bölmələr">
+    <a href="#main">Ana səhifə</a>
+    <a href="#mehsullar">Məhsullar</a>
+    <a href="#uygun">Sizə hansı uyğundur?</a>
+    <a href="#xidmetler">Xidmətlər</a>
+    <a href="#layiheler">Layihələrimiz</a>
+    <a href="#proses">Necə işləyirik</a>
+    <a href="#ustunluk">Haqqımızda</a>
+    <a href="#sual">Sual-cavab</a>
+    <a href="#elaqe">Əlaqə</a>
+  </nav>
+</div>
+
+<!-- ============ YUXARI MENYU ============ -->
+<header class="top" id="nav">
+  <a class="brand" href="#main" aria-label="ApexSoft — ana səhifə"><svg class="logo" viewBox="0 0 434.65 100" aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav class="nav-links" aria-label="Əsas menyu">
+    <a href="#main" aria-current="page">Ana səhifə</a>
+    <a href="#mehsullar">Məhsullar</a>
+    <a href="#ustunluk">Haqqımızda</a>
+    <a href="#elaqe">Əlaqə</a>
+  </nav>
+  <a class="nav-wa" data-wa href="https://wa.me/994514111277" target="_blank" rel="noopener" aria-label="WhatsApp-da yazın"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 </header>
 
 <main id="main">
 
-  <!-- ============ HERO (tünd) ============ -->
-  <section class="hero" aria-labelledby="heroTitle" data-dark>
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="hero-ticks" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-    <div class="wrap hero-in">
+  <!-- ============ HERO (tünd minimal) ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <!-- fiqur: öz SVG illüstrasiyamız. Foto ilə əvəz etmək üçün yalnız src-ni dəyişin (şəffaf fonlu PNG/WebP, arxadan görünüş) -->
+    <div class="hero-art" aria-hidden="true">
+      <img class="hero-fig" src="img/hero-figur.svg" alt="" width="600" height="700" fetchpriority="high" decoding="async">
+    </div>
+    <div class="hero-in">
+      <div class="hero-side">
+        <p class="hero-no"><span>/ 01</span><i aria-hidden="true"></i></p>
+        <p class="hero-side-h">Proqram həlləri</p>
+        <ul class="hero-side-l">
+          <li>Distribusiya</li>
+          <li>Topdan satış</li>
+          <li>Çörək sexi</li>
+          <li>1C mağazaları</li>
+        </ul>
+      </div>
       <div class="hero-txt">
-        <p class="hero-meta" aria-hidden="true"><span>001 — 004</span><span>Proqram həlləri</span></p>
-        <h1 class="hero-h" id="heroTitle">
-          <span class="hb" aria-hidden="true"></span><span class="hk">Biznesiniz</span>
-          <span class="hw">bir</span>
-          <span class="hw">ekranda</span>
-        </h1>
-        <p class="hero-lead">Distribusiya, topdan satış və çörək sexləri üçün proqramlar — telefonda, planşetdə və Windows-da. <span>Azərbaycan biznesləri üçün, yerli komandadan.</span></p>
+        <h1 class="hero-h" id="heroTitle"><span>Biznesiniz</span> <span>bir ekranda.</span></h1>
+        <p class="hero-lead">Distribusiya, topdan satış və çörək sexləri üçün proqramlar — telefonda, planşetdə və Windows-da. Azərbaycan biznesləri üçün, <a href="#mehsullar" data-live="">canlı demonu elə burada sınayın</a>.</p>
         <div class="hero-cta">
-          <a class="btn btn-blue" data-wa href="https://wa.me/994514111277" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp-da yazın</a>
-          <a class="btn btn-line" href="#mehsullar" data-live=""><svg aria-hidden="true"><use href="#i-play"/></svg>Canlı demonu sınayın</a>
+          <a class="hero-link" data-wa href="https://wa.me/994514111277" target="_blank" rel="noopener">WhatsApp-da yazın<svg aria-hidden="true"><use href="#i-arr"/></svg></a>
+          <a class="hero-link mute" href="#mehsullar">Məhsullar</a>
         </div>
       </div>
-
-      <figure class="hero-dev" id="heroDev">
-        <div class="p3-glow" aria-hidden="true"></div>
-        <div class="p3-stage">
-          <div class="p3" id="p3">
-            <i class="p3-back"></i><i class="p3-s s6"></i><i class="p3-s s5"></i><i class="p3-s s4"></i><i class="p3-s s3"></i><i class="p3-s s2"></i><i class="p3-s s1"></i>
-            <div class="p3-front">
-              <div class="p3-scr" id="p3scr">
-                <img src="img/hero-tendir-tund-400.webp" srcset="img/hero-tendir-tund-400.webp 400w, img/hero-tendir-tund-640.webp 640w" sizes="(min-width: 1024px) 290px, 210px" width="400" height="711" alt="Apex Təndir ERP proqramının kassa ekranı: çörək növləri, qiymətlər və səbət" fetchpriority="high" decoding="async">
-              </div>
-              <i class="p3-gl"></i><i class="p3-cam"></i>
-            </div>
-          </div>
-        </div>
-        <i class="p3-shadow" aria-hidden="true"></i>
-        <div class="co" id="co" aria-hidden="true"></div>
-        <figcaption class="hero-cap"><span>Real ekran</span>Apex Təndir ERP · kassa</figcaption>
-      </figure>
     </div>
 
-    <nav class="wrap hero-prods" id="heroProds" aria-label="Məhsullarımız"></nav>
+    <div class="strip">
+      <div class="strip-prods">
+        <p class="strip-k" id="stripTitle">Məhsullar</p>
+        <div class="strip-track" id="stripTrack" tabindex="0" aria-label="Məhsullar"></div>
+        <div class="strip-dots" id="stripDots" hidden></div>
+      </div>
+      <div class="strip-img"><img src="img/hero-tendir-tund-400.webp" alt="Apex Təndir ERP proqramının kassa ekranı" width="400" height="711" loading="lazy" decoding="async"></div>
+      <article class="strip-news" aria-labelledby="newsTitle">
+        <p class="strip-k" id="newsTitle">Xəbərlər</p>
+        <p>AP Terminal artıq əsas məhsullarımızdadır — 1C mağazaları üçün mobil terminal, canlı demosu ilə.</p>
+        <a class="sp-more" href="#ap-terminal">Ətraflı</a>
+      </article>
+    </div>
   </section>
 
   <!-- ============ MƏHSULLAR — products.js-dən ============ -->
   <!-- başlıq və flaqman (ApexSupply) hero-nun tünd zonasının davamıdır; digər məhsullar açıq fonda -->
   <section class="sec prods" id="mehsullar" aria-labelledby="prodTitle">
-    <div class="hero-grid" aria-hidden="true"></div>
     <div class="wrap prods-top" data-dark>
       <header class="sh rv">
         <p class="kick"><b>01</b>Məhsullar</p>
