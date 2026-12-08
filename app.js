@@ -223,7 +223,8 @@
     var p=x.p,c=el('article','pc glass glow rv'+(i?' d'+Math.min(i,3):'')+(hot?' hot':''));
     var hid='pc-'+(p?p._id:'ferdi');c.setAttribute('aria-labelledby',hid);
     var tl=p?[].concat(p.title||[]):[];
-    c.appendChild(el('p','pc-k',x.custom?'1C mağazaları və fərdi layihələr':cap(tl[0]||'')));
+    /* AP Terminal gizlədilibsə (products.js) — kartda yalnız fərdi həll qalır */
+    c.appendChild(el('p','pc-k',x.custom?(p?'1C mağazaları və fərdi layihələr':'Fərdi layihələr'):cap(tl[0]||'')));
     var h=el('h3','pc-n',x.custom?(p?p.name+' və fərdi həll':CUSTOM.name):p.name);h.id=hid;c.appendChild(h);
     var pr=el('p','pc-price'+(x.custom?' txt':''));
     if(x.custom)pr.textContent='Qiymət razılaşma ilə';
@@ -245,6 +246,9 @@
       if(WA){var a=el('a',bc);a.href=waUrl('Salam! '+(p?p.name+' və ya fərdi həll':CUSTOM.name)+' ilə maraqlanıram.');a.target='_blank';a.rel='noopener';
         a.innerHTML=use('i-wa')+'WhatsApp-da yazın';act.appendChild(a)}
       else act.appendChild(offerBtn(p||CUSTOM,bc,'Təklif al'));
+      /* düymə altında kiçik sətir — «Yüklə» kartlarındakı «Google Play · Android» kimi; üç kartın düymələri bir xəttdə dursun */
+      var sm=WA?'WhatsApp'+(PHONE?' · '+PHONE:''):PHONE,sp=el('p','pc-small',sm||'\u00a0');
+      if(!sm)sp.setAttribute('aria-hidden','true');act.appendChild(sp);
     }else{
       var y=el('a',bc);y.href=x.c.play;y.target='_blank';y.rel='noopener';y.innerHTML=use('i-dl')+'Yüklə';
       y.setAttribute('aria-label',p.name+' — Google Play-dən yüklə');act.appendChild(y);
@@ -265,7 +269,13 @@
     if(pl){var byId=function(id){return MAIN.filter(function(p){return p.id===id})[0]};
       var cards=[];['topdan','tendir'].forEach(function(id){var p=byId(id);if(p)cards.push({p:p,c:PRICE[id]})});
       cards.push({custom:true,p:byId('ap-terminal')});
-      cards.forEach(function(x,i){pl.appendChild(priceCard(x,cards.length===3&&i===1,i))})}
+      cards.forEach(function(x,i){pl.appendChild(priceCard(x,cards.length===3&&i===1,i))});
+      pl.classList.add('n'+cards.length); /* 2 və ya 1 kart qalsa — style.css onları ortalayır */
+      /* giriş cümləsi yalnız göstərilən kartların adları ilə (hamısı varsa — index.html-dəki mətnin eynisi) */
+      var ps=D.querySelector('#qiymetler .sub');
+      if(ps){var paid=cards.filter(function(x){return !x.custom}).map(function(x){return x.p.name}),ap=cards[cards.length-1].p;
+        ps.textContent=(paid.length?paid.join(' və ')+'-ni 14 gün pulsuz sınayın. ':'')
+          +(ap?ap.name+' və fərdi layihələrin':'Fərdi layihələrin')+' qiyməti razılaşma ilə müəyyən olunur.'}}
     /* layihələr */
     var ll=$('layList');
     if(ll){LAY.forEach(function(p,i){
@@ -498,7 +508,9 @@
   var nav=$('nav'),burger=$('burger'),mnav=$('mnav');
   function setMenu(o){if(!mnav||!burger)return;mnav.hidden=!o;burger.setAttribute('aria-expanded',String(o));if(o&&nav)nav.classList.remove('hide')}
   if(burger&&mnav){
-    burger.addEventListener('click',function(){setMenu(mnav.hidden)});
+    /* klaviatura ilə açılanda (detail===0) fokus panelin ilk linkinə keçir — panel DOM-da bütün menyudan sonradır */
+    burger.addEventListener('click',function(e){var o=mnav.hidden;setMenu(o);
+      if(o&&e.detail===0){var f=mnav.querySelector('a');if(f)f.focus()}});
     mnav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
   }
 
@@ -519,7 +531,8 @@
     if(t.closest('[data-dv-close]'))closeDlg(dv);
     if(t.closest('[data-close]'))closeDlg(dlg);
   });
-  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  /* Esc: açıq menyu bağlanır, fokus menyu düyməsinə qayıdır */
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&mnav&&!mnav.hidden){setMenu(false);if(burger)burger.focus()}});
 
   /* ============================================================
      SİZƏ HANSI UYĞUNDUR — products.js-dəki "need"
@@ -563,13 +576,14 @@
   })();
 
   var fab=$('waFab');
-  /* WhatsApp düyməsi hero düymələri və əlaqə bölməsi görünəndə gizlənir (orada böyük düymə var) */
-  var ct=$('elaqe'),hcta=D.querySelector('.hero-cta');
+  /* WhatsApp düyməsi hero düymələri və əlaqə bölməsi görünəndə gizlənir (orada böyük düymə var);
+     alt hissədə də gizlənir — sonuncu linkləri örtməsin */
+  var ct=$('elaqe'),hcta=D.querySelector('.hero-cta'),foot=D.querySelector('.foot');
   if(fab&&'IntersectionObserver' in window){
     var seen={};
-    var fio=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target===ct?'c':'h']=e.isIntersecting});
-      fab.classList.toggle('off',!!(seen.c||seen.h))},{threshold:.1});
-    if(ct)fio.observe(ct);if(hcta)fio.observe(hcta);
+    var fio=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target===ct?'c':e.target===foot?'f':'h']=e.isIntersecting});
+      fab.classList.toggle('off',!!(seen.c||seen.h||seen.f))},{threshold:.1});
+    if(ct)fio.observe(ct);if(hcta)fio.observe(hcta);if(foot)fio.observe(foot);
   }
 
   /* bölmə etiketləri «/ 02», «/ 03»… — hero «/ 01»-dir; JS-in sildiyi və ya əlavə etdiyi bölmədən sonra da ardıcıl qalsın */
@@ -591,34 +605,44 @@
      Yalnız siçan/qələm olan cihazlarda və «hərəkəti azalt» bağlı olanda; rAF ilə kadrda bir dəfə.
      ============================================================ */
   if(fine&&!calm){
-    var gEl=null,gX=0,gY=0,gRaf=0;
-    var gPaint=function(){gRaf=0;if(!gEl)return;var r=gEl.getBoundingClientRect();
+    var gEl=null,gX=0,gY=0,gRaf=0,gIn=false,gRe=false;
+    var gSet=function(t){if(t!==gEl){if(gEl)gEl.classList.remove('glow-on');gEl=t}};
+    var gPaint=function(){gRaf=0;
+      /* sürüşdürəndən sonra siçan yerində qalsa da altındakı kart dəyişir — kadrda bir dəfə yenidən tapılır */
+      if(gRe){gRe=false;var u=gIn?D.elementFromPoint(gX,gY):null;gSet(u&&u.closest?u.closest('.glow'):null)}
+      if(!gEl)return;var r=gEl.getBoundingClientRect();
       gEl.style.setProperty('--mx',Math.round(gX-r.left)+'px');gEl.style.setProperty('--my',Math.round(gY-r.top)+'px');
       if(!gEl.classList.contains('glow-on'))gEl.classList.add('glow-on')};
     var gAsk=function(){if(!gRaf)gRaf=requestAnimationFrame(gPaint)};
     D.addEventListener('pointermove',function(e){
       if(e.pointerType==='touch')return;
       var t=e.target&&e.target.closest?e.target.closest('.glow'):null;
-      gX=e.clientX;gY=e.clientY;
-      if(t!==gEl){if(gEl)gEl.classList.remove('glow-on');gEl=t}
+      gX=e.clientX;gY=e.clientY;gIn=true;gRe=false;
+      gSet(t);
       if(gEl)gAsk();
     },{passive:true});
-    addEventListener('scroll',function(){if(gEl)gAsk()},{passive:true});
-    root.addEventListener('mouseleave',function(){if(gEl){gEl.classList.remove('glow-on');gEl=null}});
+    addEventListener('scroll',function(){if(gIn){gRe=true;gAsk()}},{passive:true});
+    root.addEventListener('mouseleave',function(){gIn=false;gRe=false;gSet(null)});
   }
 
-  /* ====== menyuda hazırkı bölmə — ekranın üst üçdə birini keçən son bölmə ====== */
+  /* ====== menyuda hazırkı bölmə — ekranın üst üçdə birini keçən son bölmə ======
+     Bütün bölmələrə baxılır (menyuda linki olmayanlar da): hazırkı bölmənin linki yoxdursa, heç bir link seçilmir —
+     məs. «Xidmətlər»də «Qiymətlər» yanılıb seçili qalmır. */
   (function spy(){
-    var map=[].map.call(D.querySelectorAll('.nav-links a[href^="#"]'),function(a){
-      var id=a.getAttribute('href').slice(1);return {a:a,t:id==='main'?D.querySelector('.hero'):$(id)}}).filter(function(x){return x.t});
-    if(!map.length)return;
-    var raf=0,cur=null;
-    function upd(){raf=0;var y=innerHeight*.35,on=map[0];
-      map.forEach(function(x){if(x.t.getBoundingClientRect().top<=y)on=x});
+    var links=[].slice.call(D.querySelectorAll('.nav-links a[href^="#"]'));
+    if(!links.length)return;
+    var by={};links.forEach(function(a){by[a.getAttribute('href').slice(1)]=a});
+    var secs=[{id:'main',t:D.querySelector('.hero')}].concat([].map.call(D.querySelectorAll('main > [id]'),function(s){return {id:s.id,t:s}}))
+      .filter(function(x){return x.t});
+    if(!secs.length)return;
+    var raf=0,cur;
+    function upd(){raf=0;var y=innerHeight*.35,on=secs[0];
+      secs.forEach(function(x){if(x.t.getBoundingClientRect().top<=y)on=x});
       /* səhifənin sonunda son bölmə (Əlaqə) yuxarı qalxa bilmir — onu seç */
-      if(innerHeight+scrollY>=root.scrollHeight-4)on=map[map.length-1];
-      if(on===cur)return;cur=on;
-      map.forEach(function(x){if(x===on)x.a.setAttribute('aria-current','true');else x.a.removeAttribute('aria-current')})}
+      if(innerHeight+scrollY>=root.scrollHeight-4)on=secs[secs.length-1];
+      var a=by[on.id]||null;
+      if(a===cur)return;cur=a;
+      links.forEach(function(x){if(x===a)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')})}
     addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
     upd();
   })();
