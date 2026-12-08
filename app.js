@@ -1,7 +1,7 @@
-/* ApexSoft — «Qaranlıq minimal» dizayn. Kitabxanasız, kiçik. Məhsullar products.js-dən, əlaqə config.js-dən. */
+/* ApexSoft — «Şəffaf» dizayn (qara-ağ şüşə). Kitabxanasız, kiçik. Məhsullar products.js-dən, əlaqə config.js-dən. */
 (function(){
   'use strict';
-  var D=document,body=D.body;
+  var D=document,body=D.body,root=D.documentElement;
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   function $(id){return D.getElementById(id)}
@@ -10,6 +10,11 @@
   function cap(s){s=String(s||'');return s.charAt(0).toLocaleUpperCase('az')+s.slice(1)}
   /* Google şrifti ilk çəkilişi gözlətməsin (index.html-də media="print") */
   var fc0=$('fontCss');if(fc0)fc0.media='all';
+
+  /* CANLI FON (.aurora) — CSS animasiyasıdır; vərəq gizli olanda dayanır (html.tab-off), qayıdanda davam edir.
+     «Hərəkəti azalt»da style.css onu statik edir. */
+  function tabVis(){root.classList.toggle('tab-off',!!D.hidden)}
+  D.addEventListener('visibilitychange',tabVis);tabVis();
 
   /* HERO FON VİDEOSU — mənbələr yalnız burada qoşulur (index.html-də data-src).
      «Hərəkəti azalt» və ya Save-Data açıqdırsa heç nə yüklənmir, poster qalır.
@@ -105,7 +110,7 @@
   /* bütün [data-wa] düymələri config.js-dəki nömrəyə; nömrə yoxdursa — əlaqə bölməsinə */
   [].forEach.call(D.querySelectorAll('[data-wa]'),function(a){
     if(WA){a.href=waUrl(a.getAttribute('data-wa'))}
-    else if(a.id==='waFab'||a.closest('.top,.rail'))a.hidden=true;
+    else if(a.id==='waFab'||a.closest('.top'))a.hidden=true;
     else{a.href='#elaqe';a.removeAttribute('target');a.lastChild.nodeValue='Bizə yazın'}
   });
   var ctNum=$('ctNum');if(ctNum){if(PHONE)ctNum.textContent=PHONE;else ctNum.remove()}
@@ -117,7 +122,14 @@
     lead:'Mobil tətbiq, veb sayt, idarə paneli və ya 1C inteqrasiyası — biznesinizə uyğun hazırlayırıq.',
     parts:[['Mobil tətbiq','müştəri və işçi üçün'],['Veb sayt və panel','kataloq, hesabat'],['1C inteqrasiyası','mövcud bazanıza']]};
 
-  /* ---------- düymələr ---------- */
+  /* QİYMƏTLƏR — sahibin qərarı (08.12.2026). Qiymət yalnız buradadır; xüsusiyyətlər products.js-dən gəlir.
+     play: Google Play səhifəsi (curl -sI -L ilə 200 yoxlanılıb). Endirim, illik qiymət yoxdur. */
+  var PRICE={
+    topdan:{price:'25 ₼',per:'/ay',sr:'Ayda 25 manat',trial:'14 gün pulsuz sınaq',play:'https://play.google.com/store/apps/details?id=az.apexsoft.mobilerp'},
+    tendir:{price:'25 ₼',per:'/ay',sr:'Ayda 25 manat',trial:'14 gün pulsuz sınaq',play:'https://play.google.com/store/apps/details?id=az.apexsoft.tendir'}
+  };
+
+  /* ---------- düymələr: əsas — ağ «pill», ikinci — şüşə «pill» ---------- */
   function liveBtn(p,cls){
     var a=el('a',cls);a.href=p.demo.url;a.target='_blank';a.rel='noopener';a.setAttribute('data-live',p._id);
     a.innerHTML=use('i-play')+'Canlı demo';return a;
@@ -131,12 +143,11 @@
     if(WA){a.target='_blank';a.rel='noopener'}
     a.innerHTML=use('i-wa')+'WhatsApp-da soruşun';return a;
   }
-  function ctas(p,box,dark){
-    /* bir əsas düymə (mis kontur) + mətn-link */
+  function ctas(p,box){
     if(p.kind==='case'){box.appendChild(offerBtn(p,'btn','Bənzərini sifariş et'));return box}
     if(p.demo&&p.demo.url)box.appendChild(liveBtn(p,'btn'));
     else box.appendChild(waBtn(p,'btn'));
-    box.appendChild(offerBtn(p,'tlink'));
+    box.appendChild(offerBtn(p,'btn btn-g'));
     return box;
   }
 
@@ -184,72 +195,99 @@
     (tags||[]).forEach(function(t,i){if(i)p.appendChild(D.createTextNode(' · '));var s=el('span',null,t);if(EN.test(t))s.lang='en';p.appendChild(s)});
     return p}
 
-  /* ---------- məhsul bloku ---------- */
+  /* ---------- məhsul kartı — bir böyük şüşə panel: solda mətn, sağda cihaz paneli ---------- */
   function productBlock(p,i){
-    /* bütün məhsullar eyni sxemdədir: solda mətn, sağda cihaz paneli */
-    var art=el('article','pr'+(i===0?' pr-main':''));art.id=p._id;art.setAttribute('aria-labelledby',p._id+'-n');
-    var inn=el('div','wrap pr-in'),hd=el('header','pr-head rv');
+    var art=el('article','pr glass glow rv'+(i===0?' pr-main':''));art.id=p._id;art.setAttribute('aria-labelledby',p._id+'-n');
+    var inn=el('div','pr-in'),hd=el('header','pr-head');
     var tl=[].concat(p.title||[]);
     var idx=el('p','pr-idx');if(p.status==='new')idx.appendChild(el('span','pill','Yeni'));if(tl[0])idx.appendChild(el('span',null,tl[0]));
     if(idx.firstChild)hd.appendChild(idx);
     var h=el('h3','pr-name',p.name);h.id=p._id+'-n';hd.appendChild(h);
     hd.appendChild(tagLine(p.tags,'pr-tags'));
     inn.appendChild(hd);inn.appendChild(device(p));
-    var bd=el('div','pr-body rv');
+    var bd=el('div','pr-body');
     if(tl[1])bd.appendChild(el('p','pr-title',cap(tl[1])));
     if(p.lead)bd.appendChild(el('p','pr-lead',p.lead));
     if(p.parts&&p.parts.length){var ul=el('ul','pr-parts');
       p.parts.forEach(function(x){var li=el('li');li.appendChild(el('b',null,x[0]));if(x[1])li.appendChild(el('span',null,cap(x[1])));ul.appendChild(li)});bd.appendChild(ul)}
     bd.appendChild(ctas(p,el('div','pr-cta acts')));
     inn.appendChild(bd);art.appendChild(inn);
-    if(p.flow&&p.flow.length){var fw=el('div','wrap flow-wrap');fw.appendChild(el('p','meta flow-h rv','Bir sifarişin yolu'));
-      var ol=el('ol','flow rv');p.flow.forEach(function(x){var li=el('li');li.appendChild(el('strong',null,x[0]));if(x[1])li.appendChild(el('span',null,x[1]));ol.appendChild(li)});
+    if(p.flow&&p.flow.length){var fw=el('div','flow-wrap');fw.appendChild(el('p','meta flow-h','Bir sifarişin yolu'));
+      var ol=el('ol','flow');p.flow.forEach(function(x){var li=el('li');li.appendChild(el('strong',null,x[0]));if(x[1])li.appendChild(el('span',null,x[1]));ol.appendChild(li)});
       fw.appendChild(ol);art.appendChild(fw)}
     return art;
+  }
+
+  /* ---------- qiymət kartı ---------- */
+  function priceCard(x,hot,i){
+    var p=x.p,c=el('article','pc glass glow rv'+(i?' d'+Math.min(i,3):'')+(hot?' hot':''));
+    var hid='pc-'+(p?p._id:'ferdi');c.setAttribute('aria-labelledby',hid);
+    var tl=p?[].concat(p.title||[]):[];
+    c.appendChild(el('p','pc-k',x.custom?'1C mağazaları və fərdi layihələr':cap(tl[0]||'')));
+    var h=el('h3','pc-n',x.custom?(p?p.name+' və fərdi həll':CUSTOM.name):p.name);h.id=hid;c.appendChild(h);
+    var pr=el('p','pc-price'+(x.custom?' txt':''));
+    if(x.custom)pr.textContent='Qiymət razılaşma ilə';
+    else{pr.appendChild(el('span','sr',x.c.sr));var v=el('span');v.setAttribute('aria-hidden','true');v.appendChild(D.createTextNode(x.c.price));v.appendChild(el('small',null,x.c.per));pr.appendChild(v)}
+    c.appendChild(pr);
+    /* «Filial və cihaz sayına görə» — köhnə «Qiymət neçəyədir?» cavabından */
+    c.appendChild(el('p','pc-note',x.custom?'Filial və cihaz sayına görə':x.c.trial));
+    c.appendChild(el('hr','pc-hr'));
+    var parts=(p&&p.parts&&p.parts.length)?p.parts:(x.custom?CUSTOM.parts:[]);
+    var ul=el('ul','pc-list');
+    parts.forEach(function(pt){var li=el('li'),ck=el('span','pc-ck');ck.innerHTML=UI.check;li.appendChild(ck);
+      var t=el('span');t.appendChild(el('b',null,pt[0]));if(pt[1])t.appendChild(D.createTextNode(' — '+pt[1]));li.appendChild(t);ul.appendChild(li)});
+    c.appendChild(ul);
+    if(x.custom&&p){var tg=el('p','pc-tags');tg.appendChild(el('b',null,CUSTOM.name+': '));
+      tg.appendChild(D.createTextNode(CUSTOM.parts.map(function(q){return q[0]}).join(' · ')));c.appendChild(tg)}
+    else if(p&&p.tags&&p.tags.length)c.appendChild(tagLine(p.tags,'pc-tags'));
+    var act=el('div','pc-cta'),bc=hot?'btn':'btn btn-k';
+    if(x.custom){
+      if(WA){var a=el('a',bc);a.href=waUrl('Salam! '+(p?p.name+' və ya fərdi həll':CUSTOM.name)+' ilə maraqlanıram.');a.target='_blank';a.rel='noopener';
+        a.innerHTML=use('i-wa')+'WhatsApp-da yazın';act.appendChild(a)}
+      else act.appendChild(offerBtn(p||CUSTOM,bc,'Təklif al'));
+    }else{
+      var y=el('a',bc);y.href=x.c.play;y.target='_blank';y.rel='noopener';y.innerHTML=use('i-dl')+'Yüklə';
+      y.setAttribute('aria-label',p.name+' — Google Play-dən yüklə');act.appendChild(y);
+      act.appendChild(el('p','pc-small','Google Play · Android'));
+    }
+    c.appendChild(act);return c;
   }
 
   (function render(){
     var list=$('prodList');
     if(list)MAIN.forEach(function(p,i){list.appendChild(productBlock(p,i))});
-    /* hero alt zolağı — məhsullar (products.js) + nöqtələr */
-    var tr=$('stripTrack'),dots=$('stripDots');
-    if(tr){MAIN.forEach(function(p){
-      var a=el('a','sp');a.href='#'+p._id;
-      if(p.title&&p.title[0])a.appendChild(el('small',null,cap(p.title[0])));
-      a.appendChild(el('b',null,p.name));a.appendChild(el('em',null,'Ətraflı'));tr.appendChild(a)});
-      if(!MAIN.length){var sp0=tr.closest('.strip-prods');if(sp0)sp0.remove()}
-      else if(dots){
-        var per=1,pn=1,raf=0;
-        var gap=function(){return parseFloat(getComputedStyle(tr).columnGap)||0};
-        var stepW=function(){var it=tr.firstElementChild;return it?it.offsetWidth+gap():1};
-        var sync=function(){raf=0;var w=stepW();per=Math.max(1,Math.round((tr.clientWidth+gap())/w));pn=Math.ceil(tr.children.length/per);
-          if(dots.children.length!==pn){dots.textContent='';for(var i=0;i<pn;i++)(function(i){var b=el('button');b.type='button';b.setAttribute('aria-label','Məhsullar, hissə '+(i+1));
-            b.addEventListener('click',function(){tr.scrollTo({left:i*per*stepW(),behavior:calm?'auto':'smooth'})});dots.appendChild(b)})(i)}
-          dots.hidden=pn<2;var cur=Math.min(pn-1,Math.round(tr.scrollLeft/(per*w)));
-          if(tr.scrollLeft>0&&tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)cur=pn-1;
-          [].forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',String(k===cur))})};
-        var later2=function(){if(!raf)raf=requestAnimationFrame(sync)};
-        tr.addEventListener('scroll',later2,{passive:true});addEventListener('resize',later2);sync();
-      }}
+    /* hero — məhsul «pill»ləri (products.js) */
+    var tr=$('stripTrack');
+    if(tr){MAIN.forEach(function(p){var a=el('a','tab',p.name);a.href='#'+p._id;tr.appendChild(a)});if(!MAIN.length)tr.remove()}
+    /* qiymətlər: Apex Mobil ERP · Apex Təndir ERP (ortada, ağ düymə) · AP Terminal / fərdi həll.
+       Gizlədilən (status:'soon' və ya products.js-dən silinən) məhsulun kartı çıxmır. */
+    var pl=$('priceList');
+    if(pl){var byId=function(id){return MAIN.filter(function(p){return p.id===id})[0]};
+      var cards=[];['topdan','tendir'].forEach(function(id){var p=byId(id);if(p)cards.push({p:p,c:PRICE[id]})});
+      cards.push({custom:true,p:byId('ap-terminal')});
+      cards.forEach(function(x,i){pl.appendChild(priceCard(x,cards.length===3&&i===1,i))})}
     /* layihələr */
     var ll=$('layList');
-    if(ll){LAY.forEach(function(p){
-      var c=el('article','lay card rv');c.id=p._id;
+    if(ll){LAY.forEach(function(p,i){
+      var c=el('article','lay glass glow rv'+(i%2?' d1':''));c.id=p._id;
       var top=el('div','lay-top');top.appendChild(el('h3',null,p.name));top.appendChild(el('span','pill',p.kind==='case'?'Müştəri layihəsi':'Məhsul'));c.appendChild(top);
       var tl=[].concat(p.title||[]);if(tl.length){var t=el('p');t.appendChild(el('b',null,tl.join(' ')));c.appendChild(t)}
       if(p.caseNote||p.lead)c.appendChild(el('p',null,p.caseNote||p.lead));
       var ca=el('div','lay-cta acts');
-      if(p.kind!=='case'&&p.demo&&p.demo.url)ca.appendChild(liveBtn(p,'tlink'));
-      ca.appendChild(offerBtn(p,'tlink',p.kind==='case'?'Bənzərini sifariş et':'Təklif al'));
+      if(p.kind!=='case'&&p.demo&&p.demo.url)ca.appendChild(liveBtn(p,'btn'));
+      ca.appendChild(offerBtn(p,'btn btn-g',p.kind==='case'?'Bənzərini sifariş et':'Təklif al'));
       c.appendChild(ca);ll.appendChild(c)});
+      if(LAY.length===1)ll.classList.add('one');
       if(!LAY.length){var ls=$('layiheler');if(ls)ls.remove()}}
-    /* tezliklə */
-    if(SOON.length){var tz=$('tezlikle'),sec=el('section','sec'),w=el('div','wrap'),sl=el('div','soon-list');
-      var sh=el('header','sh rv'),k=el('p','sec-no');k.appendChild(el('b',null,'/'));k.appendChild(el('i'));k.lastChild.setAttribute('aria-hidden','true');
-      k.appendChild(el('span',null,'Tezliklə'));sh.appendChild(k);var h2=el('h2',null,'Hazırlanan proqramlar');h2.id='soonTitle';sh.appendChild(h2);w.appendChild(sh);
+    /* tezliklə — eyni bölmə ritmi: etiket, başlıq, nəhəng söz, şüşə kartlar */
+    var tz=$('tezlikle');
+    if(SOON.length&&tz){var sec=el('section','sec'),w=el('div','wrap'),sl=el('div','soon-list');
+      var sh=el('header','sh rv'),k=el('p','sec-no'),ki=el('i');k.appendChild(el('b',null,'/'));ki.setAttribute('aria-hidden','true');k.appendChild(ki);sh.appendChild(k);
+      var h2=el('h2',null,'Hazırlanan proqramlar');h2.id='soonTitle';sh.appendChild(h2);w.appendChild(sh);
       sec.setAttribute('aria-labelledby','soonTitle');
-      SOON.forEach(function(p){var c=el('div','soon-card card rv');c.id=p._id;c.appendChild(el('h3',null,p.name));if(p.lead)c.appendChild(el('p',null,p.lead));sl.appendChild(c)});
-      w.appendChild(sl);sec.appendChild(w);tz.appendChild(sec)}
+      var stg=el('div','stage'),bw=el('p','bgw rv','Tezliklə');bw.setAttribute('aria-hidden','true');stg.appendChild(bw);
+      SOON.forEach(function(p,i){var c=el('div','soon-card glass glow rv'+(i%2?' d1':''));c.id=p._id;c.appendChild(el('h3',null,p.name));if(p.lead)c.appendChild(el('p',null,p.lead));sl.appendChild(c)});
+      stg.appendChild(sl);w.appendChild(stg);sec.appendChild(w);tz.appendChild(sec)}
     /* alt hissə */
     var fp=$('footProd');
     if(fp)MAIN.concat(SOON).forEach(function(p){var li=el('li'),a=el('a',null,p.name);a.href='#'+p._id;li.appendChild(a);fp.appendChild(li)});
@@ -392,9 +430,8 @@
      ============================================================ */
   function hasDemo(p){return p.demo&&p.demo.url&&p.kind!=='case'}
   var DEMOS=MAIN.concat(LAY).filter(hasDemo),MAIN_DEMOS=MAIN.filter(hasDemo);
-  /* hero-dakı «Canlı demo»: telefonda demosu olan ilk məhsula aparır */
-  var heroLive=D.querySelector('.hero [data-live]');
-  if(heroLive){if(MAIN_DEMOS.length)heroLive.href='#'+MAIN_DEMOS[0]._id;else heroLive.remove()}
+  /* hero-dakı «Canlı demo» (mətndəki link və şüşə düymə): telefonda demosu olan ilk məhsula aparır */
+  [].forEach.call(D.querySelectorAll('.hero [data-live]'),function(a){if(MAIN_DEMOS.length)a.href='#'+MAIN_DEMOS[0]._id;else a.remove()});
   var dv=$('dv'),dvTabs=$('dvTabs'),dvScreen=$('dvScreen'),dvInfo=$('dvInfo');
   var dvBig=matchMedia('(min-width:880px) and (min-height:560px)');
   var dvCur=null,dvFrame=null;
@@ -457,9 +494,9 @@
     dv.addEventListener('click',function(e){if(e.target===dv)closeDlg(dv)});
   }
 
-  /* ====== mobil menyu ====== */
+  /* ====== menyu (bütün ekranlarda «pill»-in solundakı dairəvi düymə) ====== */
   var nav=$('nav'),burger=$('burger'),mnav=$('mnav');
-  function setMenu(o){if(!mnav)return;mnav.hidden=!o;burger.setAttribute('aria-expanded',String(o));if(o)nav.classList.remove('hide')}
+  function setMenu(o){if(!mnav||!burger)return;mnav.hidden=!o;burger.setAttribute('aria-expanded',String(o));if(o&&nav)nav.classList.remove('hide')}
   if(burger&&mnav){
     burger.addEventListener('click',function(){setMenu(mnav.hidden)});
     mnav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
@@ -468,6 +505,8 @@
   /* ====== ümumi kliklər: demo, təklif, sayğac ====== */
   D.addEventListener('click',function(e){
     var t=e.target;if(!t||!t.closest)return;
+    /* menyu açıqdırsa və kənara basılıbsa — bağla */
+    if(mnav&&!mnav.hidden&&!t.closest('#mnav,#burger'))setMenu(false);
     var a=t.closest('a[href]'),h=a?a.getAttribute('href')||'':'';
     if(h.indexOf('https://wa.me/')===0)count('whatsapp');else if(h.indexOf('tel:')===0)count('zeng');
     var lv=t.closest('[data-live]');
@@ -537,13 +576,52 @@
   [].forEach.call(D.querySelectorAll('main .sec-no b'),function(b,i){b.textContent='/ '+('0'+(i+2)).slice(-2)});
 
   /* ============================================================
-     GİRİŞLƏR — yalnız ekrandan aşağıda olan elementlər (transform/opacity)
+     GİRİŞLƏR — yalnız ekrandan aşağıda olan elementlər (transform/opacity).
+     Sinif hər kartın/sözün ÖZÜNƏ qoyulur, valideynə yox: valideyndə opacity<1 olsa,
+     şüşənin backdrop-filter-i arxadakı nəhəng sözü görməzdi.
      ============================================================ */
   if(!calm&&'IntersectionObserver' in window){
     var vh=innerHeight;
     var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -6% 0px'});
     [].forEach.call(D.querySelectorAll('.rv'),function(e){if(e.getBoundingClientRect().top>vh){e.classList.add('rv-w');io.observe(e)}});
   }
+
+  /* ============================================================
+     KURSOR İŞIĞI — şüşə kartlarda (.glow) siçanın ardınca gedən işıq.
+     Yalnız siçan/qələm olan cihazlarda və «hərəkəti azalt» bağlı olanda; rAF ilə kadrda bir dəfə.
+     ============================================================ */
+  if(fine&&!calm){
+    var gEl=null,gX=0,gY=0,gRaf=0;
+    var gPaint=function(){gRaf=0;if(!gEl)return;var r=gEl.getBoundingClientRect();
+      gEl.style.setProperty('--mx',Math.round(gX-r.left)+'px');gEl.style.setProperty('--my',Math.round(gY-r.top)+'px');
+      if(!gEl.classList.contains('glow-on'))gEl.classList.add('glow-on')};
+    var gAsk=function(){if(!gRaf)gRaf=requestAnimationFrame(gPaint)};
+    D.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch')return;
+      var t=e.target&&e.target.closest?e.target.closest('.glow'):null;
+      gX=e.clientX;gY=e.clientY;
+      if(t!==gEl){if(gEl)gEl.classList.remove('glow-on');gEl=t}
+      if(gEl)gAsk();
+    },{passive:true});
+    addEventListener('scroll',function(){if(gEl)gAsk()},{passive:true});
+    root.addEventListener('mouseleave',function(){if(gEl){gEl.classList.remove('glow-on');gEl=null}});
+  }
+
+  /* ====== menyuda hazırkı bölmə — ekranın üst üçdə birini keçən son bölmə ====== */
+  (function spy(){
+    var map=[].map.call(D.querySelectorAll('.nav-links a[href^="#"]'),function(a){
+      var id=a.getAttribute('href').slice(1);return {a:a,t:id==='main'?D.querySelector('.hero'):$(id)}}).filter(function(x){return x.t});
+    if(!map.length)return;
+    var raf=0,cur=null;
+    function upd(){raf=0;var y=innerHeight*.35,on=map[0];
+      map.forEach(function(x){if(x.t.getBoundingClientRect().top<=y)on=x});
+      /* səhifənin sonunda son bölmə (Əlaqə) yuxarı qalxa bilmir — onu seç */
+      if(innerHeight+scrollY>=root.scrollHeight-4)on=map[map.length-1];
+      if(on===cur)return;cur=on;
+      map.forEach(function(x){if(x===on)x.a.setAttribute('aria-current','true');else x.a.removeAttribute('aria-current')})}
+    addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+    upd();
+  })();
 
   /* ünvanda #məhsul varsa (məs. apexsoft.az/#tendir) — bölmə indi yarandı, ora keç */
   var hs=location.hash.slice(1),ht=null;try{ht=hs&&D.getElementById(decodeURIComponent(hs))}catch(e){}
