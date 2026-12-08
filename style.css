@@ -121,7 +121,7 @@ button{font:inherit;color:inherit}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 .brand{display:flex;align-items:center;height:44px;flex:none;padding:0 6px;border-radius:999px;color:#fff}
 /* monoxrom loqo: «Apex» ağ (currentColor), «Soft» yarımşəffaf ağ (fill) */
-.logo{height:24px;width:auto;aspect-ratio:434.65/100;color:#fff;fill:rgba(255,255,255,.62)}
+.logo{height:24px;width:auto;aspect-ratio:434.65/100;color:#E8DCC8;fill:#C6A75E}
 .nav-links{display:none}
 .nav-links a{display:flex;align-items:center;height:40px;padding:0 14px;border-radius:999px;text-decoration:none;font:500 14px/1 var(--disp);color:rgba(255,255,255,.74);transition:color .2s,background-color .2s}
 .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
