@@ -43,7 +43,7 @@ html{height:100%;background:#0b0a09;color-scheme:dark;-webkit-text-size-adjust:1
 body{margin:0;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;color:var(--ink);font:15px/1.55 var(--text);-webkit-font-smoothing:antialiased}
 @supports (height:100dvh){body{height:100dvh}}
 /* çox alçaq ekran (telefon yan tutulub) — səhifə sürüşsün, kartlar sıxılmasın */
-@media (max-height:519.98px){body{height:auto;min-height:540px;overflow-x:hidden;overflow-y:auto}}
+@media (max-height:519.98px){body{height:auto;min-height:540px;overflow-x:hidden;overflow-y:auto}:root{--sh:326px}}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3,p,ol,ul,figure{margin:0}
