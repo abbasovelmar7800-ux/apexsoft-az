@@ -24,6 +24,7 @@
    icon: 'star' | 'store' | 'scissors' | 'bread' | 'chart' |
          'cart' | 'card' | 'phone' | 'box' | 'barcode' |
          'face' | 'clipboard' | 'code'
+   short: kartda görünən qısa izah (1-2 cümlə, ~110 hərf). Yoxdursa lead-in ilk cümləsi.
    need: "Sizə hansı uyğundur?" bölməsində müştərinin seçdiyi
      ehtiyac (bir cümlə). Yoxdursa məhsul orada görünmür.
    kind: 'case' — müştəri üçün xüsusi hazırlanmış layihə (satılmır):
@@ -107,6 +108,7 @@ window.APEX_PRODUCTS = [
 
   {
     id: 'apexsupply',
+    short: 'Ekspeditor telefondan sifariş yazır, ofis təsdiqləyir və faktura kəsir. Qalıq, borc və kassa hamı üçün eyni anda.',
     name: 'ApexSupply',
     status: 'new',
     icon: 'cart',
@@ -146,6 +148,7 @@ window.APEX_PRODUCTS = [
 
   {
     id: 'topdan',
+    short: 'Faktura, anbar, müştəri borcu və marşrut — telefonda, internetsiz.',
     name: 'Apex Mobil ERP',
     status: 'new',
     icon: 'box',
@@ -175,6 +178,7 @@ window.APEX_PRODUCTS = [
 
   {
     id: 'tendir',
+    short: 'Satış, növbə, istehsal və mağaza borcları — telefonda və planşetdə, internetsiz.',
     name: 'Apex Təndir ERP',
     status: 'new',
     icon: 'bread',
@@ -204,6 +208,7 @@ window.APEX_PRODUCTS = [
 
   {
     id: 'ap-terminal',
+    short: 'Barkodu telefonla skan edin, qiymət və qalığa baxın, sənədi birbaşa 1C-yə yazın.',
     name: 'AP Terminal',
     status: 'live',
     icon: 'barcode',
