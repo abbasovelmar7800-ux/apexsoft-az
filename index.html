@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#0b0a09">
+<meta name="theme-color" content="#07090e">
 <title>ApexSoft — Biznesiniz üçün proqram həlləri</title>
 <meta name="description" content="ApexSoft MMC — Azərbaycan biznesləri üçün proqram həlləri: distribusiya üçün ApexSupply, topdan satış üçün Apex Mobil ERP, çörək sexləri üçün Apex Təndir ERP, 1C mağazaları üçün AP Terminal. Fərdi mobil tətbiq, veb sayt və 1C inteqrasiyası.">
 <link rel="canonical" href="https://apexsoft.az/">
@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://apexsoft.az/">
 <meta property="og:title" content="ApexSoft — Biznesiniz üçün proqram həlləri">
 <meta property="og:description" content="ApexSupply, Apex Mobil ERP, Apex Təndir ERP, AP Terminal — distribusiya, topdan satış, çörək sexi və 1C mağazaları üçün proqramlar. Canlı demo, yerli dəstək.">
-<meta property="og:image" content="https://apexsoft.az/og.png">
+<meta property="og:image" content="https://apexsoft.az/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ApexSoft — biznesiniz üçün proqram həlləri">
@@ -23,8 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ApexSoft — Biznesiniz üçün proqram həlləri">
 <meta name="twitter:description" content="ApexSupply, Apex Mobil ERP, Apex Təndir ERP, AP Terminal — distribusiya, topdan satış, çörək sexi və 1C mağazaları üçün proqramlar.">
-<meta name="twitter:image" content="https://apexsoft.az/og.png">
-<!-- TODO: og.png hələ köhnədir (mavi loqo + köhnə məhsul yazıları) — yenidən hazırlanmalıdır. favicon.ico, apple-touch-icon.png, logo.png navy-qızılıdır, düzgündür. -->
+<meta name="twitter:image" content="https://apexsoft.az/og.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22tg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%232E3D60%22/%3E%3Cstop offset=%221%22 stop-color=%22%231F2A44%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x=%220%22 y=%220%22 rx=%2222%22 fill=%22url(%23tg)%22/%3E%3Cg%3E%3Cpolygon fill=%22%23E8DCC8%22 points=%2250,14 84,82 65,82 50,52 35,82 16,82%22/%3E%3Cpolygon fill=%22%23E8DCC8%22 points=%2250,62 56,74 44,74%22/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -32,11 +31,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- şrift ekranın ilk çəkilişini gözlətmir: app.js media="all" edir -->
 <link rel="stylesheet" id="fontCss" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" media="print">
-<link rel="preload" as="image" href="video/hero-kapuson-poster.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="preload" as="image" href="img/fon-genis.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="img/fon-hundur.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=40">
 <script src="config.js?v=3" defer></script>
 <script src="products.js?v=16" defer></script>
-<script src="app.js?v=30" defer></script>
+<script src="app.js?v=40" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,18 +53,17 @@
 </head>
 <body>
 
-<a class="skip" href="#cf">Məzmuna keç</a>
+<a class="skip" href="#mehsullar">Məzmuna keç</a>
 
 <!-- ============================================================
-     «VƏRƏQ» DİZAYNI (sahib 09.12, ilham şəkli: şüşə kartlar 3D karuseldə, arxada otaq):
-     arxada tam ekran video oynayır, önündə şüşə kartlar vərəq-vərəq sürüşür.
-     Kartları app.js products.js-dən qurur (+ Fərdi proqram, Haqqımızda, Əlaqə).
-     Karta və ya «Ətraflı»ya basanda məlumat pəncərəsi kartın içindən böyüyüb açılır.
+     «SADƏ» DİZAYN (sahib 09.12, ilham şəkli: qaranlıq səma, suyun içində nəhəng qapı, planet):
+     tam ekran fon şəkli (öz 3D səhnəmiz — loqomuzun «A»-sı suyun içində),
+     solda böyük nazik başlıq, aşağıda sadə bölmələr. Məhsulları app.js products.js-dən qurur.
      Qiymət: HAMISINDA «razılaşma yolu ilə» (sahib: «qiymət yazırsansa hamısına yaz, yazmırsansa heç birinə»).
      ============================================================ -->
 
 <!-- loqo — navy-qızılı (sahib 08.12: «Logomuzu itirmə rəngi eyni qalar»).
-     Navy kvadrat + bej «A»; «Apex» bej (currentColor = .logo color), «Soft» qızılı (.logo fill, style.css). Bir dəfə təyin olunur, hər yerdə <use> ilə. -->
+     Navy kvadrat + bej «A»; «Apex» bej (currentColor = .logo color), «Soft» qızılı (.logo fill, style.css). -->
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="lgT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E3D60"/><stop offset="1" stop-color="#1F2A44"/></linearGradient>
@@ -79,128 +78,182 @@
     <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.53.85l10.1-6.4a1 1 0 0 0 0-1.7l-10.1-6.4A1 1 0 0 0 8 5.6z"/></symbol>
     <symbol id="i-arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
-    <symbol id="i-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
-    <symbol id="i-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9.5 5.5 16 12l-6.5 6.5"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="4" height="4" rx="1.2"/><rect x="10" y="4" width="4" height="4" rx="1.2"/><rect x="16" y="4" width="4" height="4" rx="1.2"/><rect x="4" y="10" width="4" height="4" rx="1.2"/><rect x="10" y="10" width="4" height="4" rx="1.2"/><rect x="16" y="10" width="4" height="4" rx="1.2"/><rect x="4" y="16" width="4" height="4" rx="1.2"/><rect x="10" y="16" width="4" height="4" rx="1.2"/><rect x="16" y="16" width="4" height="4" rx="1.2"/></g></symbol>
-    <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11M8 7.5l4-4 4 4M6 11.5v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7"/></symbol>
-    <symbol id="i-exp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4.5 10V4.5H10M19.5 14v5.5H14M4.5 4.5l6 6M19.5 19.5l-6-6"/></symbol>
-    <symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></g></symbol>
     <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3.5h3l1.6 4.4-2.1 1.4a11.4 11.4 0 0 0 5.6 5.6l1.4-2.1 4.4 1.6v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
-    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
-    <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.3 3c.3 2.2 1.6 3.7 3.9 3.9v3.1a7.3 7.3 0 0 1-3.9-1.2v6.3A5.9 5.9 0 1 1 10.4 9.2v3.2a2.7 2.7 0 1 0 2.6 2.7V3z"/></symbol>
-    <symbol id="i-tag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z"/><circle cx="8.2" cy="8.2" r="1.5" fill="currentColor"/></symbol>
-    <symbol id="i-dev" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.3h3"/></g></symbol>
     <symbol id="i-gp" viewBox="0 0 24 24"><path fill="currentColor" d="M4.2 2.6a1.4 1.4 0 0 0-.7 1.2v16.4c0 .5.3 1 .7 1.2l9.2-9.4zm10.5 8.1L6.5 2.4l9.9 5.7zM6.5 21.6l8.2-8.3 1.7 2.6zm11.4-11.6 2.6 1.5a1.4 1.4 0 0 1 0 2.4l-2.6 1.5-2-2.7z"/></symbol>
-    <symbol id="i-chk" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   </defs>
 </svg>
 
-<!-- ============ ARXA FON — tam ekran video (sahib: «sürüşdürəndə arxada video oynasın») ============
-     «Video: TREEDEO.ST / Pexels» (Pexels License, 10 san. dövrə, səssiz).
-     Mənbələri app.js qoşur (data-src → src): dar ekranda 720p, genişdə 1080p, WebM olmasa MP4.
-     «Hərəkəti azalt» və ya Save-Data açıqdırsa video yüklənmir — yalnız poster.
-     Vərəq dəyişəndə video bir anlıq sürətlənir və yana sürüşür; rəngli işıq aktiv kartın rənginə keçir. -->
-<div class="bg" id="bg" aria-hidden="true">
-  <video class="bg-v" id="bgVideo" autoplay muted loop playsinline preload="metadata" poster="video/hero-kapuson-poster.webp" width="1920" height="1080" disablepictureinpicture disableremoteplayback tabindex="-1">
-    <source data-src="video/hero-kapuson-1080.webm" data-media="(min-width:1024px)" type='video/webm; codecs="vp9"'>
-    <source data-src="video/hero-kapuson-1080.mp4" data-media="(min-width:1024px)" type="video/mp4">
-    <source data-src="video/hero-kapuson-720.webm" data-media="(max-width:1023.98px)" type='video/webm; codecs="vp9"'>
-    <source data-src="video/hero-kapuson-720.mp4" data-media="(max-width:1023.98px)" type="video/mp4">
-  </video>
-  <i class="bg-tint"></i><i class="bg-vig"></i>
-</div>
-
-<!-- ============ YUXARI — şüşə «brauzer» paneli ============ -->
-<header class="bar" id="bar">
-  <div class="bar-in glass">
-    <button class="ib" id="menuBtn" type="button" aria-label="Bütün bölmələr" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-grid"/></svg></button>
-    <button class="ib bar-nav" type="button" data-step="-1" aria-label="Əvvəlki kart"><svg aria-hidden="true"><use href="#i-l"/></svg></button>
-    <button class="ib bar-nav" type="button" data-step="1" aria-label="Növbəti kart"><svg aria-hidden="true"><use href="#i-r"/></svg></button>
-    <a class="addr" href="/" aria-label="ApexSoft — ana səhifə"><svg class="logo" viewBox="0 0 434.65 100" aria-hidden="true"><use href="#logo"/></svg><span class="addr-sep" aria-hidden="true"></span><span class="addr-name" id="addrName" aria-hidden="true">Proqram həlləri</span></a>
-    <a class="bar-wa" data-wa="Salam, ApexSoft!" href="https://wa.me/994514111277" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Bizə yazın</span></a>
-    <button class="ib bar-share" id="shareBtn" type="button" aria-label="Linki paylaş"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#ana" aria-label="ApexSoft — ana səhifə"><svg class="logo" viewBox="0 0 434.65 100" aria-hidden="true" focusable="false"><use href="#logo"/></svg></a>
+    <nav class="links" aria-label="Bölmələr">
+      <a href="#mehsullar" data-sec="mehsullar">Məhsullar</a>
+      <a href="#xidmetler" data-sec="xidmetler">Xidmətlər</a>
+      <a href="#haqqimizda" data-sec="haqqimizda">Haqqımızda</a>
+      <a href="#elaqe" data-sec="elaqe">Əlaqə</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menyunu aç"><i></i><i></i></button>
   </div>
 </header>
 
-<!-- bütün bölmələr (yuxarıdakı 9 nöqtəli düymə) — app.js doldurur -->
-<div class="menu glass" id="menu" hidden>
-  <p class="menu-k">Bölmələr</p>
-  <nav class="menu-grid" id="menuGrid" aria-label="Bütün bölmələr"></nav>
-  <div class="menu-foot">
-    <nav class="menu-soc" id="menuSoc" aria-label="Sosial şəbəkələr"></nav>
-    <nav class="menu-priv" aria-label="Məxfilik siyasəti">
+<div class="drawer" id="drawer" hidden>
+  <nav class="drawer-nav" aria-label="Menyu">
+    <a href="#mehsullar"><span>01</span>Məhsullar</a>
+    <a href="#xidmetler"><span>02</span>Xidmətlər</a>
+    <a href="#haqqimizda"><span>03</span>Haqqımızda</a>
+    <a href="#elaqe"><span>04</span>Əlaqə</a>
+  </nav>
+  <div class="drawer-foot">
+    <a class="btn btn-gold" data-wa="Salam, ApexSoft!" href="#elaqe"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+    <a class="btn btn-line" data-tel href="#elaqe"><svg aria-hidden="true"><use href="#i-tel"/></svg>Zəng edin</a>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="hero" id="ana" aria-labelledby="heroT">
+  <!-- fon: öz 3D səhnəmiz (_ideyalar/sayt/sade-2026-12-09/scene) — suyun içində loqomuzun «A»-sı -->
+  <picture class="hero-bg">
+    <source media="(max-aspect-ratio: 4/5)" srcset="img/fon-hundur.webp" width="1080" height="1920">
+    <img src="img/fon-genis.webp" width="2400" height="1350" alt="" fetchpriority="high">
+  </picture>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-in wrap">
+    <div class="hero-top">
+      <p class="kicker">ApexSoft MMC · Bakı</p>
+      <h1 id="heroT">Biznesiniz üçün <em>ağıllı proqramlar.</em></h1>
+      <i class="rule" aria-hidden="true"></i>
+    </div>
+    <div class="hero-bot">
+      <p class="hero-p">Distribusiya, topdan satış, çörək sexi və 1C mağazaları üçün proqramlar — telefonda, planşetdə və kompüterdə.</p>
+      <a class="cta" href="#mehsullar"><span class="cta-o"><svg aria-hidden="true"><use href="#i-arr"/></svg></span><span class="cta-t">Məhsullara baxın</span></a>
+    </div>
+  </div>
+  <a class="scroll" href="#mehsullar" aria-label="Aşağı — məhsullar"><span>Aşağı</span><i></i></a>
+</section>
+
+<section class="sec" id="mehsullar" aria-labelledby="mehT">
+  <div class="wrap">
+    <header class="sec-h" data-rv>
+      <p class="label"><span>01</span>Məhsullar</p>
+      <h2 id="mehT">Hazır <em>proqramlarımız.</em></h2>
+      <p class="sec-p">Hər biri bir işi yaxşı görür. Qiymət hamısında <b>razılaşma yolu ilə</b> — biznesinizin ölçüsünə, filial və cihaz sayına görə.</p>
+    </header>
+    <div class="prods" id="prods"></div>
+    <noscript><p class="sec-p">Məhsullarımız: ApexSupply, Apex Mobil ERP, Apex Təndir ERP, AP Terminal. Ətraflı üçün WhatsApp: +994 51 411 12 77.</p></noscript>
+  </div>
+</section>
+
+<section class="sec" id="xidmetler" aria-labelledby="xidT">
+  <div class="wrap">
+    <header class="sec-h" data-rv>
+      <p class="label"><span>02</span>Xidmətlər</p>
+      <h2 id="xidT">Hazır proqram uyğun gəlmirsə — <em>sizin üçün hazırlayırıq.</em></h2>
+    </header>
+    <div class="svc" id="ferdi">
+      <div class="svc-i" data-rv><span class="svc-n">01</span><h3>Mobil tətbiqlər</h3><p>Müştəri və işçi üçün sürətli tətbiqlər — internet olmayanda da işləyir.</p></div>
+      <div class="svc-i" data-rv><span class="svc-n">02</span><h3>Veb sayt və idarə paneli</h3><p>Şirkət saytı, onlayn kataloq, hesabat və kampaniya panelləri.</p></div>
+      <div class="svc-i" data-rv><span class="svc-n">03</span><h3>1C inteqrasiyası</h3><p>Mövcud 1C 8.3 bazanızı telefona, sayta və tətbiqə qoşuruq.</p></div>
+      <div class="svc-i" data-rv><span class="svc-n">04</span><h3>Bonus və sadiqlik</h3><p>Kart, bonus və kampaniyalar — müştəriləriniz yenidən qayıtsın.</p></div>
+    </div>
+    <div class="cases" id="cases" hidden></div>
+    <div class="sec-act" data-rv>
+      <a class="cta" data-wa="Salam! Fərdi proqram haqqında danışmaq istəyirəm." href="#elaqe"><span class="cta-o"><svg aria-hidden="true"><use href="#i-arr"/></svg></span><span class="cta-t">Layihənizi danışaq</span></a>
+      <p class="sec-note">Qiymət layihənin həcminə görə, razılaşma yolu ilə.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="haqqimizda" aria-labelledby="haqT">
+  <div class="wrap">
+    <header class="sec-h" data-rv>
+      <p class="label"><span>03</span>Haqqımızda</p>
+      <h2 id="haqT">Yerli komanda. <em>Yanınızdayıq.</em></h2>
+      <p class="sec-p">Azərbaycan biznesləri üçün proqram həlləri hazırlayırıq — distribusiya, topdan satış, çörək sexləri və 1C mağazaları üçün. Quraşdırmadan dəstəyə qədər yanınızdayıq.</p>
+    </header>
+    <ul class="why">
+      <li data-rv><h3>Sürətli quraşdırma</h3><p>Adətən bir gündə qurub sazlayırıq — tezliklə işə başlayırsınız.</p></li>
+      <li data-rv><h3>Yerli dəstək</h3><p>Öz dilinizdə, telefonla və yerində.</p></li>
+      <li data-rv><h3>Sadə interfeys</h3><p>Böyük düymələr, aydın ekranlar — işçiləriniz tez öyrənir.</p></li>
+      <li data-rv><h3>İnternetsiz iş</h3><p>Apex Mobil ERP və Apex Təndir ERP internet olmadan da işləyir.</p></li>
+    </ul>
+
+    <h3 class="sub-h" data-rv>Necə işləyirik</h3>
+    <ol class="steps">
+      <li data-rv><span>01</span><b>Tanışlıq</b><p>Biznesinizi dinləyirik: nə lazımdır, necə işləyirsiniz.</p></li>
+      <li data-rv><span>02</span><b>Quraşdırma</b><p>Proqramı qurub işinizə uyğun sazlayırıq.</p></li>
+      <li data-rv><span>03</span><b>Təlim</b><p>İşçilərinizə özümüz göstəririk, suallarını cavablandırırıq.</p></li>
+      <li data-rv><span>04</span><b>Dəstək</b><p>Telefonla və yerində, öz dilinizdə yanınızdayıq.</p></li>
+    </ol>
+
+    <h3 class="sub-h" id="sual" data-rv>Sual-cavab</h3>
+    <div class="faq" data-rv>
+      <details><summary>Almadan əvvəl sınaya bilərəm?</summary><p>Bəli. Apex Mobil ERP, Apex Təndir ERP və AP Terminal-ın canlı demosu saytdadır — məhsulun yanındakı «Canlı demo»nu basın və nümunə məlumatlarla dərhal sınayın. Heç nə yükləmək lazım deyil. ApexSupply-ı görmək üçün WhatsApp-da yazın.</p></details>
+      <details><summary>Qiymət neçəyədir?</summary><p>Bütün proqramlarımızın qiyməti razılaşma yolu ilə müəyyən olunur — biznesinizin ölçüsündən, filial və cihaz sayından asılıdır. WhatsApp-da yazın, sizə uyğun təklif hazırlayaq.</p></details>
+      <details><summary>Quraşdırma nə qədər vaxt aparır?</summary><p>Adətən bir gün. Proqramı quraşdırıb işinizə uyğun sazlayırıq, işçilərinizə göstəririk.</p></details>
+      <details><summary>İnternet olmayanda işləyir?</summary><p>Apex Mobil ERP və Apex Təndir ERP internetsiz işləyir. ApexSupply onlayn işləyir — qalıq, borc və kassa ofis və ekspeditorlar üçün eyni anda yenilənir. AP Terminal Wi-Fi olmayanda sənədi növbədə saxlayır.</p></details>
+      <details><summary>Hansı cihazlarda işləyir?</summary><p>Apex Mobil ERP və AP Terminal Android telefonda işləyir. Apex Təndir ERP telefonda və planşetdə işləyir. ApexSupply-da ofis Windows proqramında, ekspeditor isə Android telefonda işləyir. Ayrıca bahalı barkod terminalı (TSD) almaq lazım deyil.</p></details>
+      <details><summary>Proqramlarınız onlayn kassanı (NKA) və ya e-qaiməni əvəz edirmi?</summary><p>Xeyr. Proqramlarımız onlayn kassa (NKA) və ya e-qaimə sistemi deyil. Apex Təndir ERP onlayn kassa (NKA) deyil: fiskal çeki NKA-nız verir, proqram satış uçotunu aparır. Apex Mobil ERP və ApexSupply-da kəsilən fakturaya gəlincə: Faktura daxili sənəddir, e-qaimə isə e-taxes.gov.az-da yazılır. Vergi öhdəlikləri satıcının özünə aiddir, dəqiq qaydanı mühasibinizdən soruşun.</p></details>
+      <details><summary>1C ilə işləyir?</summary><p>AP Terminal 1C 8.3 mağazaları üçündür: telefonu birbaşa 1C bazanıza qoşur. Mövcud 1C bazanızı sayta və başqa tətbiqlərə qoşmaq isə fərdi xidmətimizdir.</p></details>
+      <details><summary>İşçilərimiz öyrənə biləcəkmi?</summary><p>Bəli. İnterfeys sadədir. Quraşdırmadan sonra işçilərinizə özümüz göstəririk.</p></details>
+      <details><summary>Bizə xüsusi proqram hazırlaya bilərsiniz?</summary><p>Bəli. Hazır məhsullarımız uyğun gəlmirsə, ehtiyacınıza uyğun tətbiq, sayt və ya idarə paneli hazırlayırıq.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="elaqe" aria-labelledby="elaT">
+  <div class="wrap">
+    <header class="sec-h" data-rv>
+      <p class="label"><span>04</span>Əlaqə</p>
+      <h2 id="elaT">Gəlin <em>danışaq.</em></h2>
+      <p class="sec-p">Demo, qiymət təklifi və ya fərdi layihə — ən tez yol WhatsApp-dır.</p>
+    </header>
+    <div class="ct">
+      <form class="ct-form" id="ctForm" novalidate data-rv>
+        <fieldset>
+          <legend>Nə ilə maraqlanırsınız?</legend>
+          <div class="chips" id="chips"></div>
+        </fieldset>
+        <label class="fld"><span>Adınız</span><input id="fName" name="ad" autocomplete="name" maxlength="60"></label>
+        <label class="fld"><span>Biznesiniz və ehtiyacınız <i>(istəyə görə)</i></span><textarea id="fMsg" name="mesaj" rows="3" maxlength="600"></textarea></label>
+        <button class="btn btn-gold" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp-da göndərin</button>
+        <p class="small">Mesaj birbaşa WhatsApp-da açılır — sayt heç nə saxlamır.</p>
+      </form>
+      <ul class="ct-list" data-rv>
+        <li data-need="wa"><a data-wa="Salam, ApexSoft!" href="#elaqe"><span>WhatsApp</span><b data-phone>+994 51 411 12 77</b><svg aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+        <li data-need="tel"><a data-tel href="#elaqe"><span>Zəng</span><b data-phone>+994 51 411 12 77</b><svg aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+        <li data-need="ig"><a data-ig href="#elaqe" target="_blank" rel="noopener"><span>Instagram</span><b data-igt>@apexsoft.az</b><svg aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+        <li data-need="tt"><a data-tt href="#elaqe" target="_blank" rel="noopener"><span>TikTok</span><b data-ttt>@apexsoft.az</b><svg aria-hidden="true"><use href="#i-arr"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#ana" aria-label="ApexSoft — yuxarı"><svg class="logo" viewBox="0 0 434.65 100" aria-hidden="true" focusable="false"><use href="#logo"/></svg></a>
+    <nav class="foot-links" aria-label="Məxfilik siyasəti">
       <a href="/mobil-erp/mexfilik/">Apex Mobil ERP — məxfilik</a>
       <a href="/tendir/mexfilik/">Apex Təndir ERP — məxfilik</a>
       <a href="/apexsupply/mexfilik/">ApexSupply — məxfilik</a>
     </nav>
+    <p class="foot-c">© <span id="year">2026</span> APEXSOFT MMC · Bakı, Azərbaycan</p>
   </div>
-</div>
-
-<!-- ============ SOL — şaquli şüşə panel (əlaqə qısayolları, böyük ekranda) ============ -->
-<nav class="rail glass" id="rail" aria-label="Sürətli əlaqə"></nav>
-
-<main id="main" class="main">
-  <h1 class="sr">ApexSoft — Azərbaycan biznesləri üçün proqram həlləri</h1>
-
-  <!-- ============ KARUSEL — vərəq-vərəq şüşə kartlar ============
-       Sürüşdür (barmaq / siçan), siçan çarxı, ← → düymələri və ya aşağıdakı oxlar. -->
-  <section class="cf" id="cf" tabindex="-1" aria-roledescription="karusel" aria-label="Məhsullarımız və xidmətlərimiz">
-    <div class="cf-floor" aria-hidden="true"></div>
-    <div class="cf-track" id="cfTrack"></div>
-    <p class="sr" id="cfLive" aria-live="polite"></p>
-  </section>
-  <noscript><p class="nojs">Saytın tam görünüşü üçün JavaScript lazımdır. Bizə WhatsApp-da yazın: <a href="https://wa.me/994514111277">+994 51 411 12 77</a></p></noscript>
-</main>
-
-<!-- ============ AŞAĞI — aktiv kartın şüşə paneli + nöqtələr ============ -->
-<footer class="dock" id="dock">
-  <div class="dock-in glass">
-    <button class="ib" type="button" data-step="-1" aria-label="Əvvəlki kart"><svg aria-hidden="true"><use href="#i-l"/></svg></button>
-    <button class="dock-main" id="dockMain" type="button">
-      <span class="dock-th" id="dockTh" aria-hidden="true"></span>
-      <span class="dock-tx"><b id="dockName">ApexSoft</b><span id="dockSub">Proqram həlləri</span><small id="dockPrice"></small></span>
-    </button>
-    <a class="ib ib-wa" id="dockWa" data-wa="Salam, ApexSoft!" href="https://wa.me/994514111277" target="_blank" rel="noopener" aria-label="WhatsApp-da soruşun"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
-    <button class="ib" type="button" data-step="1" aria-label="Növbəti kart"><svg aria-hidden="true"><use href="#i-r"/></svg></button>
-  </div>
-  <div class="dots" id="dots" role="group" aria-label="Kartlar"></div>
-  <p class="legal"><span>© <span id="year">2026</span> ApexSoft MMC</span><a href="#haqqimizda" data-open="haqqimizda">Haqqımızda və məxfilik</a></p>
 </footer>
 
-<!-- «⋯» düyməsinin kiçik menyusu -->
-<div class="pop glass" id="pop" role="menu" hidden></div>
-
-<!-- ============ ƏTRAFLI — kartın içindən böyüyüb açılan şüşə pəncərə ============ -->
-<dialog class="sheet" id="sheet" aria-labelledby="shTitle">
-  <div class="sh-in" id="shIn">
-    <div class="sh-top">
-      <button class="ib" type="button" data-sstep="-1" aria-label="Əvvəlki"><svg aria-hidden="true"><use href="#i-l"/></svg></button>
-      <p class="sh-count" id="shCount" aria-hidden="true"></p>
-      <button class="ib" type="button" data-sstep="1" aria-label="Növbəti"><svg aria-hidden="true"><use href="#i-r"/></svg></button>
-      <button class="ib sh-x" type="button" data-sclose aria-label="Bağla"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-    </div>
-    <div class="sh-scroll" id="shScroll">
-      <div class="sh-media" id="shMedia"></div>
-      <div class="sh-body" id="shBody"><h2 id="shTitle">ApexSoft</h2></div>
-    </div>
-  </div>
-</dialog>
-
-<!-- ============ CANLI DEMO — products.js-dəki "demo" sahəsindən (böyük ekranda telefon çərçivəsində) ============ -->
-<dialog class="dv" id="dv" aria-labelledby="dvTitle">
+<dialog class="dv" id="dv" aria-labelledby="dvT">
   <div class="dv-in">
     <div class="dv-top">
-      <div class="dv-tabs" id="dvTabs" role="tablist" aria-label="Məhsul seçin"></div>
-      <button class="ib" type="button" data-dv-close aria-label="Bağla"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <p><span class="dv-k">Canlı demo</span><b id="dvT"></b></p>
+      <a class="dv-new" id="dvNew" href="#" target="_blank" rel="noopener">Yeni vərəqdə aç</a>
+      <button class="dv-x" type="button" data-dv-close aria-label="Bağla"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <div class="dv-body">
-      <div class="dv-phone"><div class="dv-screen" id="dvScreen"><span class="dv-wait" aria-hidden="true"></span></div></div>
-      <div class="dv-info" id="dvInfo"><h2 id="dvTitle">Canlı demo</h2></div>
-    </div>
+    <div class="dv-screen" id="dvScreen"></div>
+    <p class="dv-note" id="dvNote"></p>
   </div>
 </dialog>
-
-<p class="toast" id="toast" role="status" hidden></p>
 
 </body>
 </html>
