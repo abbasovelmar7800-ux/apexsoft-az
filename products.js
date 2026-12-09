@@ -15,6 +15,10 @@
    shots: ['img/ad.webp', ...] — telefon maketlərindəki real ekran
      şəkilləri (1-3 ədəd, 9:16, WebP ~440px en). Birincisi öndə olur.
      Yoxdursa — aşağıdakı "phone" sahəsindən telefon maketi qurulur.
+   shotTop: [...] — şəkildə telefonun status sətri (09:41) YOXDURSA, hər şəkil
+     üçün şəklin ən üst sətrinin rəngi (#hex və ya linear-gradient(...));
+     sayt onda şəklin üstünə həmin rəngdə «09:41» sətri əlavə edir.
+     Yazının rəngi (ağ/qara) ilk #hex-in açıqlığından seçilir.
    screen: Windows proqramının maketi (istəyə görə):
      { title, menu: [...], heading, rows: [[№, mağaza, status, məbləğ]] }
    flow: iş axını addımları (istəyə görə): [['Addım', 'kim / nə edir']]
@@ -140,6 +144,7 @@ window.APEX_PRODUCTS = [
     },
     phone: {
       title: 'Kassam', badge: 'Ekspeditor', nav: ['Sifariş', 'Mağazalar', 'Kassam', 'Üzləşmə'], navOn: 2,
+      navIcons: ['list', 'store', 'wallet', 'check'],
       balanceLabel: 'Əlimdə olan nağd', balance: '70,00 ₼', note: 'Bu gün · 3 qəbz · 75,00 ₼',
       button: 'Pul qəbul et', listTitle: 'Bugünkü qəbzlər',
       rows: [['QBZ-000007 · kart', '+5,00 ₼'], ['QBZ-000006 · nağd', '+10,00 ₼'], ['QBZ-000005 · nağd', '+60,00 ₼']]
@@ -199,6 +204,7 @@ window.APEX_PRODUCTS = [
     ],
     tags: ['Android', 'Planşet', 'Oflayn', 'Çörək sexi'],
     shots: ['img/tendir-kassa.webp', 'img/tendir-istehsal.webp', 'img/tendir-magaza.webp'],
+    shotTop: ['#fff9f6', '#fff9f6', '#fff9f6'],
     phone: {
       balanceLabel: 'Bu günkü satış', balance: '486 ₼', note: '214 çek · 3 mağazaya çatdırılma',
       button: 'Satış', listTitle: 'Son çeklər',
@@ -212,8 +218,8 @@ window.APEX_PRODUCTS = [
     name: 'AP Terminal',
     status: 'live',
     icon: 'barcode',
-    theme: 'light',
-    colors: { primary: '#1B5A4B', dark: '#1B5A4B', onPrimary: '#FFFFFF' },
+    theme: 'dark',
+    colors: { primary: '#C3C6F4', dark: '#0F0F11', onPrimary: '#141416' },
     title: ['1C mağazaları üçün', 'mobil terminal.'],
     lead: 'Barkodu telefonla skan edin, qiymət və qalığa baxın, sənədi birbaşa 1C-yə yazın.',
     need: '1C-dəki malı telefonla skan edim, qalığa və qiymətə baxım',
@@ -229,6 +235,8 @@ window.APEX_PRODUCTS = [
     ],
     tags: ['Android', '1C 8.3', 'Barkod', 'Anbar'],
     shots: ['img/apt-ana.webp', 'img/apt-alis.webp', 'img/apt-anbar.webp'],
+    shotTop: ['linear-gradient(90deg,#e9ecb5,#e7eac4 25%,#e5e7d4 50%,#e3e4e3 75%,#dcdde6)', '#141416',
+      'linear-gradient(90deg,#e9ecb5,#e7e9c9 25%,#e4e6dd 50%,#dddee6 75%,#d3d5eb)'],
     phone: {
       balanceLabel: 'Skan edilən mal', balance: 'Süd 1L', note: 'Qalıq: 24 əd · 2,20 ₼',
       cardLabel: 'Barkod', cardNumber: '4 760 000 123 456',

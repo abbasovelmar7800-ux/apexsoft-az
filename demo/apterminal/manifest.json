@@ -1,11 +1,11 @@
 {
-    "name": "ap_terminal",
-    "short_name": "ap_terminal",
+    "name": "AP Terminal",
+    "short_name": "AP Terminal",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0F0F11",
+    "theme_color": "#F3F3F5",
+    "description": "AP Terminal - demo",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
