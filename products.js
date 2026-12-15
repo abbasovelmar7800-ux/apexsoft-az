@@ -15,12 +15,14 @@
    shots: ['img/ad.webp', ...] — telefon maketlərindəki real ekran
      şəkilləri (1-3 ədəd, 9:16, WebP ~440px en). Birincisi öndə olur.
      Yoxdursa — aşağıdakı "phone" sahəsindən telefon maketi qurulur.
+   shotSize: [en, hündürlük] — şəkillərin ölçüsü (yoxdursa 440×782).
    shotTop: [...] — şəkildə telefonun status sətri (09:41) YOXDURSA, hər şəkil
      üçün şəklin ən üst sətrinin rəngi (#hex və ya linear-gradient(...));
      sayt onda şəklin üstünə həmin rəngdə «09:41» sətri əlavə edir.
      Yazının rəngi (ağ/qara) ilk #hex-in açıqlığından seçilir.
-   screen: Windows proqramının maketi (istəyə görə):
-     { title, menu: [...], heading, rows: [[№, mağaza, status, məbləğ]] }
+   screen: Windows proqramının maketi (istəyə görə) — noutbuk ekranında göstərilir:
+     { title, menu: [...], heading, kpi: [['ad', 'dəyər'], ...] (istəyə görə, 3 ədəd),
+       rows: [[№, mağaza, status, məbləğ]] }
    flow: iş axını addımları (istəyə görə): [['Addım', 'kim / nə edir']]
    phone.title / badge / nav / navOn — telefon maketinin başlığı, nişanı,
      alt menyusu və seçili bəndi (istəyə görə)
@@ -139,8 +141,10 @@ window.APEX_PRODUCTS = [
       title: 'ApexSupply · Ofis',
       menu: ['Sifarişlər', 'Anbar', 'Alış', 'Fakturalar', 'ƏDV', 'Hesabatlar'],
       heading: 'Sifarişlər',
+      kpi: [['Bu gün', '12 sifariş'], ['Məbləğ', '1 486,20 ₼'], ['Mağaza borcu', '4 210,00 ₼']],
       rows: [['S-000124', 'Günəş Market', 'Yeni', '184,50 ₼'], ['S-000123', 'Nur Market', 'Təsdiqlənib', '96,20 ₼'],
-        ['S-000122', 'Çinar Market', 'Yolda', '240,00 ₼'], ['S-000121', 'Bulaq Ərzaq', 'Çatdırılıb', '132,75 ₼']]
+        ['S-000122', 'Çinar Market', 'Yolda', '240,00 ₼'], ['S-000121', 'Bulaq Ərzaq', 'Çatdırılıb', '132,75 ₼'],
+        ['S-000120', 'Səfa Ərzaq', 'Çatdırılıb', '318,40 ₼'], ['S-000119', 'Lalə Market', 'Çatdırılıb', '77,90 ₼']]
     },
     phone: {
       title: 'Kassam', badge: 'Ekspeditor', nav: ['Sifariş', 'Mağazalar', 'Kassam', 'Üzləşmə'], navOn: 2,
@@ -173,7 +177,12 @@ window.APEX_PRODUCTS = [
       ['Müştəri və hesabat', 'borc, ödəniş, marşrut, mənfəət']
     ],
     tags: ['Android', 'Oflayn', 'Topdan satış', 'Anbar'],
-    shots: ['img/mobil-faktura.webp', 'img/mobil-anbar.webp', 'img/mobil-hesabat.webp'],
+    /* ekranlar 2.6.0 demosundan (15.12.2026), 480×1041 */
+    shots: ['img/mobil2-panel.webp', 'img/mobil2-hesabat.webp', 'img/mobil2-musteri.webp'],
+    shotSize: [480, 1041],
+    shotTop: ['linear-gradient(90deg,#0a2b50,#0f355f 25%,#154472 50%,#215489 75%,#255a91)',
+      'linear-gradient(90deg,#0a2b50,#0f355f 25%,#144371 50%,#1f5285 75%,#23588d)',
+      'linear-gradient(90deg,#09284b,#0c335d 25%,#164271 50%,#1f5489 75%,#265b92)'],
     phone: {
       balanceLabel: 'Bu günkü satış', balance: '1 240 ₼', note: '8 faktura · 3 marşrut',
       button: 'Yeni faktura', listTitle: 'Son fakturalar',
@@ -203,8 +212,11 @@ window.APEX_PRODUCTS = [
       ['Mağazalar və hesabat', 'borc, çatdırılma, PDF və Excel']
     ],
     tags: ['Android', 'Planşet', 'Oflayn', 'Çörək sexi'],
-    shots: ['img/tendir-kassa.webp', 'img/tendir-istehsal.webp', 'img/tendir-magaza.webp'],
-    shotTop: ['#fff9f6', '#fff9f6', '#fff9f6'],
+    /* ekranlar 1.2.1 demosundan (15.12.2026), 480×1014 */
+    shots: ['img/tendir2-kassa.webp', 'img/tendir2-hesabat.webp', 'img/tendir2-istehsal.webp'],
+    shotSize: [480, 1014],
+    shotTop: ['linear-gradient(90deg,#552c11,#381b0a 25%,#381b0a 50%,#391c0b 75%,#794120)',
+      'linear-gradient(90deg,#5a2c12,#4e270f 25%,#542b10 50%,#683416 75%,#7a431d)', '#fff9f6'],
     phone: {
       balanceLabel: 'Bu günkü satış', balance: '486 ₼', note: '214 çek · 3 mağazaya çatdırılma',
       button: 'Satış', listTitle: 'Son çeklər',

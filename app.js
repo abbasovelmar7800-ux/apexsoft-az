@@ -66,14 +66,15 @@
   function rgba(hex,a){var m=/^#?([0-9a-f]{6})$/i.exec(hex||'');if(!m)return '';var n=parseInt(m[1],16);return 'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')'}
 
   function lum(hex){var m=/#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f])/i.exec(hex||'');if(!m)return 1;var h=m[1];if(h.length===3)h=h.replace(/(.)/g,'$1$1');var n=parseInt(h,16);return (.2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255))/255}
+  function shotFig(p,i,cls){
+    var src=p.shots[i],top=p.shotTop&&p.shotTop[i],sz=p.shotSize||[440,782],f=el('figure',cls),sc=el('div',top?'ph-scr':'ph-scr nb'),im=el('img');
+    if(top){sc.style.setProperty('--sb',top);var sb=el('div','ph-sb'+(lum(top)<.5?' dk':''));sb.setAttribute('aria-hidden','true');sb.appendChild(el('span',null,'09:41'));sb.appendChild(el('i'));sc.appendChild(sb)}
+    im.src=src;im.alt=i===0?p.name+' — ekran':'';im.loading='lazy';im.decoding='async';im.width=sz[0];im.height=sz[1];im.style.aspectRatio=sz[0]+'/'+sz[1];
+    sc.appendChild(im);sc.appendChild(el('i','ph-isl'));f.appendChild(sc);return f;
+  }
   function phonesVis(p){
     var w=el('div','phones');
-    p.shots.slice(0,3).forEach(function(src,i){
-      var top=p.shotTop&&p.shotTop[i],f=el('figure','ph p'+i),sc=el('div',top?'ph-scr':'ph-scr nb'),im=el('img');
-      if(top){sc.style.setProperty('--sb',top);var sb=el('div','ph-sb'+(lum(top)<.5?' dk':''));sb.setAttribute('aria-hidden','true');sb.appendChild(el('span',null,'09:41'));sb.appendChild(el('i'));sc.appendChild(sb)}
-      im.src=src;im.alt=i===0?p.name+' — ekran':'';im.loading='lazy';im.decoding='async';im.width=440;im.height=782;
-      sc.appendChild(im);sc.appendChild(el('i','ph-isl'));f.appendChild(sc);w.appendChild(f);
-    });
+    p.shots.slice(0,3).forEach(function(s,i){w.appendChild(shotFig(p,i,'ph p'+i))});
     return w;
   }
   function mockVis(p){
@@ -84,8 +85,11 @@
     var bd=el('div','win-body'),mn=el('div','win-menu');
     (s.menu||[]).forEach(function(m,i){mn.appendChild(el('span',i===0?'on':null,m))});
     var mm=el('div','win-main');mm.appendChild(el('h4',null,s.heading||''));
+    if(s.kpi&&s.kpi.length){var kp=el('div','win-kpi');s.kpi.forEach(function(k){var c=el('div');c.appendChild(el('small',null,k[0]));c.appendChild(el('b',null,k[1]));kp.appendChild(c)});mm.appendChild(kp)}
     (s.rows||[]).forEach(function(r){var row=el('div','win-row');r.forEach(function(c,i){row.appendChild(el('span',i===2?'st':null,c))});mm.appendChild(row)});
-    bd.appendChild(mn);bd.appendChild(mm);win.appendChild(bd);w.appendChild(win);
+    bd.appendChild(mn);bd.appendChild(mm);win.appendChild(bd);
+    /* noutbuk: qapaq (çərçivə + kamera) içində ekran, altında klaviatura hissəsi */
+    var lap=el('div','lap'),lid=el('div','lap-lid');lap.setAttribute('aria-hidden','true');lid.appendChild(win);lap.appendChild(lid);lap.appendChild(el('div','lap-base'));w.appendChild(lap);
     var pm=el('div','pm'),sc=el('div','pm-s');pm.setAttribute('aria-hidden','true');
     var hh=el('div','pm-h'),sb=el('div','pm-sb');sb.appendChild(el('span',null,'09:41'));sb.appendChild(el('i'));hh.appendChild(sb);
     hh.appendChild(el('small',null,ph.badge||''));hh.appendChild(el('b',null,ph.title||''));sc.appendChild(hh);
