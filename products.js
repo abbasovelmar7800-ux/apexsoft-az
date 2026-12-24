@@ -10,7 +10,7 @@
      'live' — öz bölməsi olur (nişansız)
      'soon' — "Tezliklə" kartı kimi kiçik göstərilir
    group: 'layihe' — əsas məhsullarda deyil, aşağıdakı kiçik
-     «Layihələrimiz» bölməsində göstərilir (Şok Bonus, AP Terminal)
+     «Layihələrimiz» bölməsində göstərilir (Şok Bonus)
    Əsas məhsullar bu siyahıdakı sıra ilə göstərilir.
    shots: ['img/ad.webp', ...] — telefon maketlərindəki real ekran
      şəkilləri (1-3 ədəd, 9:16, WebP ~440px en). Birincisi öndə olur.
@@ -221,39 +221,6 @@ window.APEX_PRODUCTS = [
       balanceLabel: 'Bu günkü satış', balance: '486 ₼', note: '214 çek · 3 mağazaya çatdırılma',
       button: 'Satış', listTitle: 'Son çeklər',
       rows: [['Çek №214 · nağd', '+3,40 ₼'], ['Mağaza «Nur» · nisyə', '+48,00 ₼'], ['Silinmə · 6 çörək', '−4,20 ₼']]
-    }
-  },
-
-  {
-    id: 'ap-terminal',
-    short: 'Barkodu telefonla skan edin, qiymət və qalığa baxın, sənədi birbaşa 1C-yə yazın.',
-    name: 'AP Terminal',
-    status: 'live',
-    icon: 'barcode',
-    theme: 'dark',
-    colors: { primary: '#C3C6F4', dark: '#0F0F11', onPrimary: '#141416' },
-    title: ['1C mağazaları üçün', 'mobil terminal.'],
-    lead: 'Barkodu telefonla skan edin, qiymət və qalığa baxın, sənədi birbaşa 1C-yə yazın.',
-    need: '1C-dəki malı telefonla skan edim, qalığa və qiymətə baxım',
-    demo: {
-      url: 'demo/apterminal/',
-      note: 'Demoda 1C əvəzinə nümunə mağaza bazası qoşulub.',
-      steps: ['Malı adı və ya barkodu ilə axtarın', 'Qiymətə və qalığa baxın', 'Sənəd yaradıb göndərin']
-    },
-    parts: [
-      ['Android tətbiqi', 'skan, qiymət, qalıq, sayım'],
-      ['1C körpüsü', 'telefonu 1C 8.3 bazasına qoşur'],
-      ['Oflayn növbə', 'Wi-Fi olmayanda sənəd gözləyir']
-    ],
-    tags: ['Android', '1C 8.3', 'Barkod', 'Anbar'],
-    shots: ['img/apt-ana.webp', 'img/apt-alis.webp', 'img/apt-anbar.webp'],
-    shotTop: ['linear-gradient(90deg,#e9ecb5,#e7eac4 25%,#e5e7d4 50%,#e3e4e3 75%,#dcdde6)', '#141416',
-      'linear-gradient(90deg,#e9ecb5,#e7e9c9 25%,#e4e6dd 50%,#dddee6 75%,#d3d5eb)'],
-    phone: {
-      balanceLabel: 'Skan edilən mal', balance: 'Süd 1L', note: 'Qalıq: 24 əd · 2,20 ₼',
-      cardLabel: 'Barkod', cardNumber: '4 760 000 123 456',
-      button: 'Sənədə əlavə et', listTitle: 'Son sənədlər',
-      rows: [['Qaimə · 12 mal', 'göndərildi'], ['Sayım · Anbar', 'aktiv']]
     }
   }
 
