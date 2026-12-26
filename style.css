@@ -175,7 +175,7 @@ html.js [data-rv].in{opacity:1;transform:none}
 .ph.p1 .ph-scr,.ph.p2 .ph-scr{filter:brightness(.6)}
 html.js .prod:not(.in) .ph.p1,html.js .prod:not(.in) .ph.p2{transform:translate(-50%,-47%) scale(.86)}
 
-/* ApexSupply: ofis pəncərəsi + telefon (məlumatlar products.js-dən).
+/* Çəkilmiş maket: ofis pəncərəsi + telefon (products.js-də screen/phone; şəkli olmayan məhsul üçün).
    .mx konteynerdir: şrift və boşluqlar cqi/em ilə — maket hər ekranda şəkil kimi eyni nisbətdə kiçilir,
    telefonun içində heç nə kəsilmir. (cqi olmayan köhnə brauzerlər üçün aşağıda @supports bloku var.) */
 .mx{position:relative;width:min(100%,560px);aspect-ratio:1/1;container-type:inline-size}
@@ -256,6 +256,28 @@ html.js .prod:not(.in) .lap{transform:translateX(-20px)}
     .ph-sb{font-size:min(1.25vw,7px)}
   }
 }
+
+/* ---------- ApexSupply: real ekranlar — Ofis noutbukda (.p0), Ekspeditor telefonda (.p1); furqon nişanı adın yanında ----------
+   Rənglər proqramın özündən: krem #FDF9F2, bej #EADFCB, qara #23241F. */
+#apexsupply h3{display:flex;align-items:center;gap:.36em}
+#apexsupply h3::before{content:"";flex:none;width:1.12em;height:1.12em;border-radius:50%;background:url(img/supply2-nisan.webp) center/cover;box-shadow:0 0 0 1px rgba(234,223,203,.4)}
+#apexsupply .prod-vis{max-height:660px}
+#apexsupply .prod-vis::before{inset:2%;opacity:.42}
+#apexsupply .phones{width:min(100%,600px);height:auto;aspect-ratio:1/.93}
+/* noutbuk */
+#apexsupply .ph.p0{left:5%;top:2%;width:87%;padding:2% 2% 2.5%;z-index:1;transform:none;border-radius:12px 12px 3px 3px;border-radius:2.2cqi 2.2cqi .5cqi .5cqi;background:#07090d;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 0 0 2px #3a3f49,0 0 0 3px #1a1d23,0 50px 90px -40px rgba(0,0,0,.9)}
+#apexsupply .p0 .ph-scr{border-radius:2px;border-radius:.4cqi}
+#apexsupply .p0 .ph-isl{display:none}
+#apexsupply .ph.p0::before{content:"";position:absolute;left:50%;top:.7%;width:.8%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#1b2029;box-shadow:inset 0 0 0 1px #2c3340}
+#apexsupply .ph.p0::after{left:-6.5%;right:-6.5%;top:100%;width:auto;height:auto;aspect-ratio:113/3.6;border-radius:0 0 14px 14px/0 0 10px 10px;border-radius:0 0 2.4cqi 2.4cqi/0 0 1.6cqi 1.6cqi;
+  background:radial-gradient(ellipse 7.5% 60% at 50% 0,#4b515b 96%,transparent),linear-gradient(180deg,#a7adb8 0,#6c727d 18%,#3c414a 55%,#22262c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 24px 40px -18px rgba(0,0,0,.9)}
+/* telefon */
+#apexsupply .ph.p1{left:auto;right:0;top:auto;bottom:0;width:30.5%;z-index:2;transform:none}
+#apexsupply .p1 .ph-scr{filter:none}
+#apexsupply .p1 img{aspect-ratio:480/984!important}
+html.js #apexsupply.prod:not(.in) .ph.p0{transform:translateX(-20px)}
+html.js #apexsupply.prod:not(.in) .ph.p1{transform:translateY(30px)}
 
 /* ---------- xidmətlər ---------- */
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}

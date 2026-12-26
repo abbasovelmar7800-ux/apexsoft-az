@@ -119,7 +119,7 @@ window.APEX_PRODUCTS = [
     status: 'new',
     icon: 'cart',
     theme: 'light',
-    colors: { primary: '#1D4ED8', dark: '#0B2545', onPrimary: '#FFFFFF' },
+    colors: { primary: '#EADFCB', dark: '#23241F', onPrimary: '#23241F' },
     title: ['Distribusiya firması üçün', 'ofis və ekspeditor bir sistemdə.'],
     lead: 'Ekspeditor mağazada telefondan sifariş yazır və pul qəbul edir; ofis Windows proqramında sifarişi təsdiqləyir, faktura kəsir və malı sürücü ilə yola salır. Qalıq, borc və kassa hamı üçün eyni anda yenilənir. Faktura daxili sənəddir, e-qaimə isə e-taxes.gov.az-da yazılır.',
     need: 'Ekspeditorlarımın sifarişini, anbarı və mağaza borclarını bir yerdən idarə edim',
@@ -136,23 +136,11 @@ window.APEX_PRODUCTS = [
       ['Çatdırılma', 'Sürücü malı marşrut vərəqi ilə aparır'],
       ['Pul qəbulu', 'Ekspeditor pulu alır, qəbz verir']
     ],
-    /* Windows proqramının maketi (nümunə məlumatlar) */
-    screen: {
-      title: 'ApexSupply · Ofis',
-      menu: ['Sifarişlər', 'Anbar', 'Alış', 'Fakturalar', 'ƏDV', 'Hesabatlar'],
-      heading: 'Sifarişlər',
-      kpi: [['Bu gün', '12 sifariş'], ['Məbləğ', '1 486,20 ₼'], ['Mağaza borcu', '4 210,00 ₼']],
-      rows: [['S-000124', 'Günəş Market', 'Yeni', '184,50 ₼'], ['S-000123', 'Nur Market', 'Təsdiqlənib', '96,20 ₼'],
-        ['S-000122', 'Çinar Market', 'Yolda', '240,00 ₼'], ['S-000121', 'Bulaq Ərzaq', 'Çatdırılıb', '132,75 ₼'],
-        ['S-000120', 'Səfa Ərzaq', 'Çatdırılıb', '318,40 ₼'], ['S-000119', 'Lalə Market', 'Çatdırılıb', '77,90 ₼']]
-    },
-    phone: {
-      title: 'Kassam', badge: 'Ekspeditor', nav: ['Sifariş', 'Mağazalar', 'Kassam', 'Üzləşmə'], navOn: 2,
-      navIcons: ['list', 'store', 'wallet', 'check'],
-      balanceLabel: 'Əlimdə olan nağd', balance: '70,00 ₼', note: 'Bu gün · 3 qəbz · 75,00 ₼',
-      button: 'Pul qəbul et', listTitle: 'Bugünkü qəbzlər',
-      rows: [['QBZ-000007 · kart', '+5,00 ₼'], ['QBZ-000006 · nağd', '+10,00 ₼'], ['QBZ-000005 · nağd', '+60,00 ₼']]
-    }
+    /* real ekranlar, nümunə məlumatlarla (26.12.2026): 1-ci Ofis — noutbukda, 1145×718;
+       2-ci Ekspeditor — telefonda, 480×984. Çərçivələr style.css-də (#apexsupply). */
+    shots: ['img/supply2-ofis.webp', 'img/supply2-ekspeditor.webp'],
+    shotSize: [1145, 718],
+    shotTop: [null, 'linear-gradient(90deg,#e8dfd4,#e9e0d5 25%,#e5dcd1 50%,#e3dad0 75%,#ded6cc)']
   },
 
   {
